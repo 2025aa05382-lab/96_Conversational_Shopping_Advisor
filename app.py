@@ -1,4 +1,15 @@
-"""Reference excerpts from app.py; not a standalone module."""
+import re
+import uuid
+
+if __package__:
+    from ._root_app import app as shared_app
+else:
+    from _root_app import app as shared_app
+
+load_catalogue = shared_app.load_catalogue
+record_turn = shared_app.record_turn
+filter_catalogue = shared_app.filter_catalogue
+format_response = shared_app.format_response
 
 
 def parse_request(text):
@@ -72,3 +83,8 @@ def run_cli():
         if text:
             print("Assistant:")
             print(respond(session_id, text))
+
+
+if __name__ == "__main__":
+    shared_app.init_database()
+    run_cli()
