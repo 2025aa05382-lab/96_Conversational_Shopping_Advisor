@@ -1,15 +1,19 @@
+import argparse
 import json
-import os
 import re
 import sqlite3
 import tempfile
+import os
 import uuid
 from pathlib import Path
 
-BASE_DIR = Path(__file__).resolve().parent.parent
-DB_PATH = Path(tempfile.gettempdir()) / "cnvai_shopping.db" if os.name != "nt" else BASE_DIR / "shopping.db"
+BASE_DIR = Path(__file__).resolve().parent
+DB_PATH = (
+    Path(tempfile.gettempdir()) / "cnvai_shopping.db"
+    if os.name != "nt"
+    else BASE_DIR / "shopping.db"
+)
 CATALOG_PATH = BASE_DIR / "catalogue.json"
-
 
 
 def init_database():
@@ -44,6 +48,11 @@ def init_database():
         conn.execute("ALTER TABLE preferences ADD COLUMN ranking_mode TEXT DEFAULT 'rating'")
     conn.commit()
     conn.close()
+
+
+def load_catalogue():
+    with CATALOG_PATH.open("r", encoding="utf-8") as file:
+        return json.load(file)
 
 
 def save_preference(session_id, updates):
@@ -90,11 +99,6 @@ def record_turn(session_id, role, message):
     conn.execute("INSERT INTO conversations(session_id, role, message) VALUES (?, ?, ?)", (session_id, role, message))
     conn.commit()
     conn.close()
-
-
-def load_catalogue():
-    with CATALOG_PATH.open("r", encoding="utf-8") as file:
-        return json.load(file)
 
 
 def parse_request(text):
@@ -237,6 +241,39 @@ def run_cli():
             print("Assistant:")
             print(respond(session_id, text))
 
+
+def self_test():
+    run_id = uuid.uuid4().hex
+    cases = [
+        ("S1 budget search", "Find a laptop under 60000", "all products are laptops priced at or below INR 60,000", "functional"),
+        ("S2 preference memory", "I prefer Dell", "the laptop and budget context remains active and results are Dell", "functional"),
+        ("S3 rating refinement", "Only options with rating at least 4.5", "results meet the stored laptop, Dell, budget and rating constraints", "functional"),
+        ("S4 cheapest ranking", "Find the cheapest laptop under 60000", "the first product is the lowest-priced matching laptop", "functional"),
+        ("S5 explicit brand on category switch", "Actually, find Sony headphones below 5000", "category and explicit Sony brand are both applied", "functional"),
+        ("E1 no match", "Find Apple laptops below 10000", "no product is returned", "edge"),
+        ("E2 invalid rating", "Find laptops with rating at least 50", "a rating range validation message is returned", "edge"),
+        ("E3 negative budget", "Find headphones under -500", "a negative budget validation message is returned", "edge"),
+    ]
+    sessions = {"S1": "smoke-main-" + run_id, "S4": "smoke-cheapest-" + run_id,
+                "S5": "smoke-switch-" + run_id, "E1": "smoke-no-match-" + run_id,
+                "E2": "smoke-rating-" + run_id, "E3": "smoke-budget-" + run_id}
+    for label, text, expected, kind in cases:
+        session_id = sessions.get(label[:2], sessions["S1"])
+        if label == "S5 explicit brand on category switch":
+            respond(session_id, "Find a laptop under 60000")
+            respond(session_id, "I prefer Dell")
+        actual = respond(session_id, text)
+        print(json.dumps({"id": label, "type": kind, "input": text, "expected": expected, "actual": actual}, ensure_ascii=False))
+
+
 if __name__ == "__main__":
     init_database()
-    run_cli()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--test", action="store_true", help="Run deterministic scenario smoke tests")
+    args = parser.parse_args()
+    if args.test:
+        init_database()
+    if args.test:
+        self_test()
+    else:
+        run_cli()
