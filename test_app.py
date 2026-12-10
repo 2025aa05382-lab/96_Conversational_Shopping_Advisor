@@ -1,18 +1,25 @@
-import unittest
 import io
 import json
-import sys
+import tempfile
+import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import app
 
 
 class ShoppingAdvisorTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        cls.original_db_path = app.DB_PATH
+        cls.temp_db_directory = tempfile.TemporaryDirectory()
+        app.DB_PATH = Path(cls.temp_db_directory.name) / "shopping.db"
         app.init_database()
+
+    @classmethod
+    def tearDownClass(cls):
+        app.DB_PATH = cls.original_db_path
+        cls.temp_db_directory.cleanup()
 
     def test_budget_filter(self):
         preferences, matches = app.filter_catalogue("Find a laptop under 60000", "unit-budget")
@@ -109,6 +116,23 @@ class ShoppingAdvisorTests(unittest.TestCase):
         self.assertEqual(preferences["category"], "laptop")
         self.assertEqual(preferences["brand"], "dell")
         self.assertTrue(all(product["category"] == "laptop" for product in matches))
+
+    def test_same_category_followup_preserves_constraints(self):
+        session_id = "unit-same-category-followup"
+        app.respond(session_id, "Find a laptop under 60000")
+        app.respond(session_id, "I prefer Dell")
+        preferences, matches = app.filter_catalogue(
+            "Show laptops with rating at least 4.5", session_id
+        )
+        self.assertEqual(preferences["category"], "laptop")
+        self.assertEqual(preferences["brand"], "dell")
+        self.assertEqual(preferences["max_price"], 60000)
+        self.assertEqual(preferences["min_rating"], 4.5)
+        self.assertTrue(matches)
+        self.assertTrue(all(product["category"] == "laptop" for product in matches))
+        self.assertTrue(all(product["brand"] == "dell" for product in matches))
+        self.assertTrue(all(product["price"] <= 60000 for product in matches))
+        self.assertTrue(all(product["rating"] >= 4.5 for product in matches))
 
     def test_laptop_to_mobile_switch(self):
         app.respond("unit-laptop-mobile", "Find laptops under 60000")
