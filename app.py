@@ -15,6 +15,27 @@ DB_PATH = (
 )
 CATALOG_PATH = BASE_DIR / "catalogue.json"
 
+CURRENCY = r"(?:rs\.?\s*|inr\s*|\u20b9\s*)?"
+NUMBER = r"(-?[0-9][0-9,]*(?:\.\d+)?)"
+RATING_PATTERN = r"(?:ratings?|rated)(?:\s+(?:of|is|at least|above|over|minimum|min|greater than|more than))*\s*([0-9]+(?:\.\d+)?)"
+# The product phrase ends where a price, rating or other constraint begins.
+CONSTRAINT_START = r"\b(?:under|below|above|over|less|more|budget|priced?|cost|ratings?|rated|with|within|between|around|upto|at|from|for|that|which|having)\b|[0-9\u20b9]"
+IGNORED_WORDS = frozenset("""
+    hi hello hey thanks thank ok okay yes no please can could would should you i i'm i'd i'll me my we us
+    show find search get buy want need looking look give list suggest recommend prefer like love choose pick
+    only just also actually instead a an the some any good great nice best better cheap cheaper cheapest
+    lowest least expensive top highest new option options product products item items one ones result
+    results something anything other another more similar alternative alternatives available is are be it
+    them that this those these to of in on and or but so then now again back go make change switch update
+    set keep stay not than brand brands category price cost budget rating stars star ram gb how what
+    what's about do does did have has got where when why who let's don't can't it's that's start over
+    reset clear everything all
+""".split())
+
+
+class UnsupportedRequestError(ValueError):
+    pass
+
 
 def init_database():
     conn = sqlite3.connect(DB_PATH)
@@ -121,29 +142,43 @@ def parse_request(text):
         if any(re.search(r"\b" + re.escape(alias) + r"\b", text_lower) for alias in aliases):
             updates["category"] = category
             break
-    max_price_match = re.search(r"(?:under|below|less than|budget)\s*(?:rs\.?|inr\s*)?(-?[0-9][0-9,]*(?:\.\d+)?)", text_lower)
+    brands = sorted({product["brand"] for product in load_catalogue()}, key=len, reverse=True)
+    brand_matches = [brand for brand in brands if re.search(r"\b" + re.escape(brand) + r"\b", text_lower)]
+    if "category" not in updates:
+        phrase = re.split(CONSTRAINT_START, text_lower, maxsplit=1)[0]
+        for brand in brands:
+            phrase = re.sub(r"\b" + re.escape(brand) + r"\b", " ", phrase)
+        unknown = [word for word in re.findall(r"[a-z]+(?:'[a-z]+)?", phrase) if word not in IGNORED_WORDS]
+        if unknown:
+            raise UnsupportedRequestError(
+                "Sorry, I can't search for \"" + " ".join(unknown) + "\" because it is not in the catalogue. "
+                "Supported categories: " + ", ".join(sorted(categories)) + ". Your saved preferences were not changed."
+            )
+    rating_match = re.search(RATING_PATTERN, text_lower)
+    price_text = text_lower
+    if rating_match:
+        # Keep the rating value from being read as a price.
+        price_text = text_lower[:rating_match.start()] + " " + text_lower[rating_match.end():]
+    max_price_match = re.search(r"(?:under|below|less than|budget)\s*" + CURRENCY + NUMBER, price_text)
     if max_price_match:
         max_price = float(max_price_match.group(1).replace(',', ''))
         if max_price < 0:
             raise ValueError("budget cannot be negative")
         updates["max_price"] = max_price
-    min_price_match = re.search(r"(?:above|over)\s*(?:rs\.?|inr\s*)?(-?[0-9][0-9,]*(?:\.\d+)?)", text_lower)
+    min_price_match = re.search(r"(?:above|over)\s*" + CURRENCY + NUMBER, price_text)
     if not min_price_match:
-        min_price_match = re.search(r"(?:price|priced|cost)\s+(?:at least|above|over)\s*(?:rs\.?|inr\s*)?(-?[0-9][0-9,]*(?:\.\d+)?)", text_lower)
+        min_price_match = re.search(r"(?:price|priced|cost)\s+(?:at least|above|over)\s*" + CURRENCY + NUMBER, price_text)
     if min_price_match:
         min_price = float(min_price_match.group(1).replace(',', ''))
         if min_price < 0:
             raise ValueError("price cannot be negative")
         updates["min_price"] = min_price
-    brands = sorted({product["brand"] for product in load_catalogue()}, key=len, reverse=True)
-    brand_matches = [brand for brand in brands if re.search(r"\b" + re.escape(brand) + r"\b", text_lower)]
     if len(brand_matches) == 1:
         updates["brand"] = brand_matches[0]
         updates["brands"] = None
     elif len(brand_matches) > 1:
         updates["brand"] = None
         updates["brands"] = brand_matches
-    rating_match = re.search(r"(?:rating|rated).*?(?:at least|above|over)?\s*([0-9]+(?:\.\d+)?)", text_lower)
     if rating_match:
         min_rating = float(rating_match.group(1))
         if not 1 <= min_rating <= 5:
@@ -219,6 +254,12 @@ def format_response(preferences, matches):
     return "\n".join(parts)
 
 
+def error_response(error):
+    if isinstance(error, UnsupportedRequestError):
+        return str(error)
+    return "Invalid constraint: " + str(error) + ". Please correct it and try again."
+
+
 def unsupported_note(text):
     # Catalogue details are free text, so RAM cannot be matched reliably.
     if re.search(r"\bram\b", text.lower()):
@@ -235,7 +276,7 @@ def respond(session_id, text):
         if note:
             response += "\n" + note
     except ValueError as error:
-        response = "Invalid constraint: " + str(error) + ". Please correct it and try again."
+        response = error_response(error)
     record_turn(session_id, "assistant", response)
     return response
 
