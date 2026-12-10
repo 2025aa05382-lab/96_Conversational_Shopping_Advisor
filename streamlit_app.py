@@ -136,35 +136,32 @@ with main_col:
 
     if submitted and prompt.strip():
         query = prompt.strip()
-        # Remember the requested display order for later follow-up turns.
-        if re.search(r"\b(cheapest|lowest[- ]priced|least expensive)\b", query.lower()):
-            st.session_state.sort_mode = "cheapest"
-        elif re.search(r"\b(best|top[- ]rated|highest[- ]rated|rating|rated)\b", query.lower()):
-            st.session_state.sort_mode = "rating"
 
         # Store the user turn in Streamlit; the UI does not call record_turn().
         st.session_state.messages.append({"role": "user", "content": query})
         try:
             # The shared filter parses constraints, updates SQLite, and returns matches.
             preferences, matches = app.filter_catalogue(query, st.session_state.session_id)
-        except ValueError:
-            matches = []
+        except ValueError as error:
+            # Rejected requests keep the saved preferences, ranking and current cards.
+            response = app.error_response(error)
         else:
+            # Remember the requested display order for later follow-up turns.
+            if re.search(r"\b(cheapest|lowest[- ]priced|least expensive)\b", query.lower()):
+                st.session_state.sort_mode = "cheapest"
+            elif re.search(r"\b(best|top[- ]rated|highest[- ]rated|rating|rated)\b", query.lower()):
+                st.session_state.sort_mode = "rating"
             st.session_state.active_preferences = preferences
             if st.session_state.sort_mode == "cheapest":
                 matches.sort(key=lambda product: (product["price"], -product["rating"]))
             else:
                 matches.sort(key=lambda product: (product["rating"], -product["price"]), reverse=True)
-        st.session_state.matches = matches
-        # Format the same match list that the product panel will display.
-        if st.session_state.sort_mode == "cheapest":
-            from app import format_response
-            response = format_response(preferences, matches)
-        else:
+            st.session_state.matches = matches
+            # Format the same match list that the product panel will display.
             response = app.format_response(preferences, matches)
-        note = app.unsupported_note(query)
-        if note:
-            response += "\n\n" + note
+            note = app.unsupported_note(query)
+            if note:
+                response += "\n\n" + note
         st.session_state.messages.append({"role": "assistant", "content": response})
         st.rerun()
 
