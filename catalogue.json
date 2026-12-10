@@ -114,7 +114,7 @@
     "name": "HP Laptop R01 Series",
     "price": 164171,
     "rating": 3.8,
-    "details": " inches, RAM options, SSD storage"
+    "details": "RAM options, SSD storage"
   },
   {
     "id": "LAP0002",
@@ -123,7 +123,7 @@
     "name": "Apple Laptop D02 Series",
     "price": 134128,
     "rating": 4.7,
-    "details": " inches, RAM options, SSD storage"
+    "details": "RAM options, SSD storage"
   },
   {
     "id": "LAP0003",
@@ -132,7 +132,7 @@
     "name": "MSI Laptop X03 Compact",
     "price": 53772,
     "rating": 4.1,
-    "details": " inches, RAM options, SSD storage"
+    "details": "RAM options, SSD storage"
   },
   {
     "id": "LAP0004",
@@ -141,7 +141,7 @@
     "name": "Lenovo Laptop R04 Plus",
     "price": 56889,
     "rating": 4.4,
-    "details": " inches, RAM options, SSD storage"
+    "details": "RAM options, SSD storage"
   },
   {
     "id": "LAP0005",
@@ -150,7 +150,7 @@
     "name": "Samsung Laptop D05 Digital",
     "price": 107168,
     "rating": 4.8,
-    "details": " inches, RAM options, SSD storage"
+    "details": "RAM options, SSD storage"
   },
   {
     "id": "LAP0006",
@@ -159,7 +159,7 @@
     "name": "Samsung Laptop E06 Plus",
     "price": 113009,
     "rating": 3.9,
-    "details": " inches, RAM options, SSD storage"
+    "details": "RAM options, SSD storage"
   },
   {
     "id": "LAP0007",
@@ -168,7 +168,7 @@
     "name": "Samsung Laptop Z07 Lite",
     "price": 33678,
     "rating": 4.2,
-    "details": " inches, RAM options, SSD storage"
+    "details": "RAM options, SSD storage"
   },
   {
     "id": "LAP0008",
@@ -177,7 +177,7 @@
     "name": "Apple Laptop R08 Lite",
     "price": 88439,
     "rating": 4.0,
-    "details": " inches, RAM options, SSD storage"
+    "details": "RAM options, SSD storage"
   },
   {
     "id": "LAP0009",
@@ -186,7 +186,7 @@
     "name": "Dell Laptop X09 Max",
     "price": 49250,
     "rating": 4.8,
-    "details": " inches, RAM options, SSD storage"
+    "details": "RAM options, SSD storage"
   },
   {
     "id": "LAP0010",
@@ -195,7 +195,7 @@
     "name": "Lenovo Laptop X10 Prime",
     "price": 118190,
     "rating": 4.6,
-    "details": " inches, RAM options, SSD storage"
+    "details": "RAM options, SSD storage"
   },
   {
     "id": "LAP0011",
@@ -204,7 +204,7 @@
     "name": "Dell Laptop M11 Lite",
     "price": 168919,
     "rating": 4.4,
-    "details": " inches, RAM options, SSD storage"
+    "details": "RAM options, SSD storage"
   },
   {
     "id": "LAP0012",
@@ -213,7 +213,7 @@
     "name": "Samsung Laptop Z12 One",
     "price": 76389,
     "rating": 4.5,
-    "details": " inches, RAM options, SSD storage"
+    "details": "RAM options, SSD storage"
   },
   {
     "id": "LAP0013",
@@ -222,7 +222,7 @@
     "name": "Lenovo Laptop S13 Pro",
     "price": 71093,
     "rating": 4.0,
-    "details": " inches, RAM options, SSD storage"
+    "details": "RAM options, SSD storage"
   },
   {
     "id": "LAP0014",
@@ -231,7 +231,7 @@
     "name": "Dell Laptop C14 Essential",
     "price": 57871,
     "rating": 3.9,
-    "details": " inches, RAM options, SSD storage"
+    "details": "RAM options, SSD storage"
   },
   {
     "id": "LAP0015",
@@ -240,7 +240,7 @@
     "name": "Dell Laptop B15 One",
     "price": 54607,
     "rating": 4.4,
-    "details": " inches, RAM options, SSD storage"
+    "details": "RAM options, SSD storage"
   },
   {
     "id": "LAP0016",
@@ -249,7 +249,7 @@
     "name": "Acer Laptop E16 Smart",
     "price": 123406,
     "rating": 3.9,
-    "details": " inches, RAM options, SSD storage"
+    "details": "RAM options, SSD storage"
   },
   {
     "id": "LAP0017",
@@ -258,7 +258,7 @@
     "name": "HP Laptop T17 Ultra",
     "price": 62161,
     "rating": 4.1,
-    "details": " inches, RAM options, SSD storage"
+    "details": "RAM options, SSD storage"
   },
   {
     "id": "LAP0018",
@@ -267,7 +267,7 @@
     "name": "Lenovo Laptop R18 Ultra",
     "price": 37449,
     "rating": 3.8,
-    "details": " inches, RAM options, SSD storage"
+    "details": "RAM options, SSD storage"
   },
   {
     "id": "LAP0019",
@@ -276,7 +276,7 @@
     "name": "Acer Laptop M19 Series",
     "price": 166432,
     "rating": 4.8,
-    "details": " inches, RAM options, SSD storage"
+    "details": "RAM options, SSD storage"
   },
   {
     "id": "LAP0020",
@@ -285,7 +285,7 @@
     "name": "MSI Laptop S20 Prime",
     "price": 124138,
     "rating": 3.8,
-    "details": " inches, RAM options, SSD storage"
+    "details": "RAM options, SSD storage"
   },
   {
     "id": "LAP0021",
@@ -294,7 +294,7 @@
     "name": "Lenovo Laptop E21 Elite",
     "price": 127725,
     "rating": 3.9,
-    "details": " inches, RAM options, SSD storage"
+    "details": "RAM options, SSD storage"
   },
   {
     "id": "LAP0022",
@@ -303,7 +303,7 @@
     "name": "Samsung Laptop R22 Series",
     "price": 98535,
     "rating": 4.2,
-    "details": " inches, RAM options, SSD storage"
+    "details": "RAM options, SSD storage"
   },
   {
     "id": "LAP0023",
@@ -312,7 +312,7 @@
     "name": "Lenovo Laptop C23 Pro",
     "price": 112489,
     "rating": 5.0,
-    "details": " inches, RAM options, SSD storage"
+    "details": "RAM options, SSD storage"
   },
   {
     "id": "LAP0024",
@@ -321,7 +321,7 @@
     "name": "Apple Laptop B24 Max",
     "price": 129928,
     "rating": 4.7,
-    "details": " inches, RAM options, SSD storage"
+    "details": "RAM options, SSD storage"
   },
   {
     "id": "LAP0025",
@@ -330,7 +330,7 @@
     "name": "HP Laptop E25 Advance",
     "price": 99547,
     "rating": 4.6,
-    "details": " inches, RAM options, SSD storage"
+    "details": "RAM options, SSD storage"
   },
   {
     "id": "LAP0026",
@@ -339,7 +339,7 @@
     "name": "MSI Laptop X26 Essential",
     "price": 130041,
     "rating": 4.5,
-    "details": " inches, RAM options, SSD storage"
+    "details": "RAM options, SSD storage"
   },
   {
     "id": "LAP0027",
@@ -348,7 +348,7 @@
     "name": "Acer Laptop S27 Core",
     "price": 67608,
     "rating": 4.1,
-    "details": " inches, RAM options, SSD storage"
+    "details": "RAM options, SSD storage"
   },
   {
     "id": "LAP0028",
@@ -357,7 +357,7 @@
     "name": "MSI Laptop A28 Series",
     "price": 134795,
     "rating": 3.8,
-    "details": " inches, RAM options, SSD storage"
+    "details": "RAM options, SSD storage"
   },
   {
     "id": "LAP0029",
@@ -366,7 +366,7 @@
     "name": "ASUS Laptop M29 Max",
     "price": 100423,
     "rating": 4.9,
-    "details": " inches, RAM options, SSD storage"
+    "details": "RAM options, SSD storage"
   },
   {
     "id": "LAP0030",
@@ -375,7 +375,7 @@
     "name": "ASUS Laptop E30 Ultra",
     "price": 52094,
     "rating": 4.2,
-    "details": " inches, RAM options, SSD storage"
+    "details": "RAM options, SSD storage"
   },
   {
     "id": "LAP0031",
@@ -384,7 +384,7 @@
     "name": "Apple Laptop Z31 Neo",
     "price": 115729,
     "rating": 4.5,
-    "details": " inches, RAM options, SSD storage"
+    "details": "RAM options, SSD storage"
   },
   {
     "id": "LAP0032",
@@ -393,7 +393,7 @@
     "name": "Samsung Laptop M32 Elite",
     "price": 163421,
     "rating": 4.8,
-    "details": " inches, RAM options, SSD storage"
+    "details": "RAM options, SSD storage"
   },
   {
     "id": "LAP0033",
@@ -402,7 +402,7 @@
     "name": "Lenovo Laptop R33 Neo",
     "price": 166457,
     "rating": 4.5,
-    "details": " inches, RAM options, SSD storage"
+    "details": "RAM options, SSD storage"
   },
   {
     "id": "LAP0034",
@@ -411,7 +411,7 @@
     "name": "MSI Laptop M34 Essential",
     "price": 132760,
     "rating": 4.1,
-    "details": " inches, RAM options, SSD storage"
+    "details": "RAM options, SSD storage"
   },
   {
     "id": "LAP0035",
@@ -420,7 +420,7 @@
     "name": "MSI Laptop Z35 Lite",
     "price": 74117,
     "rating": 4.6,
-    "details": " inches, RAM options, SSD storage"
+    "details": "RAM options, SSD storage"
   },
   {
     "id": "LAP0036",
@@ -429,7 +429,7 @@
     "name": "Samsung Laptop S36 Lite",
     "price": 68180,
     "rating": 4.3,
-    "details": " inches, RAM options, SSD storage"
+    "details": "RAM options, SSD storage"
   },
   {
     "id": "LAP0037",
@@ -438,7 +438,7 @@
     "name": "Lenovo Laptop D37 Core",
     "price": 159645,
     "rating": 4.9,
-    "details": " inches, RAM options, SSD storage"
+    "details": "RAM options, SSD storage"
   },
   {
     "id": "LAP0038",
@@ -447,7 +447,7 @@
     "name": "ASUS Laptop B38 Prime",
     "price": 50661,
     "rating": 3.8,
-    "details": " inches, RAM options, SSD storage"
+    "details": "RAM options, SSD storage"
   },
   {
     "id": "LAP0039",
@@ -456,7 +456,7 @@
     "name": "Apple Laptop S39 Neo",
     "price": 157971,
     "rating": 4.4,
-    "details": " inches, RAM options, SSD storage"
+    "details": "RAM options, SSD storage"
   },
   {
     "id": "LAP0040",
@@ -465,7 +465,7 @@
     "name": "HP Laptop E40 Neo",
     "price": 39759,
     "rating": 3.8,
-    "details": " inches, RAM options, SSD storage"
+    "details": "RAM options, SSD storage"
   },
   {
     "id": "LAP0041",
@@ -474,7 +474,7 @@
     "name": "Samsung Laptop C41 Elite",
     "price": 170186,
     "rating": 4.9,
-    "details": " inches, RAM options, SSD storage"
+    "details": "RAM options, SSD storage"
   },
   {
     "id": "LAP0042",
@@ -483,7 +483,7 @@
     "name": "ASUS Laptop D42 Smart",
     "price": 164764,
     "rating": 4.4,
-    "details": " inches, RAM options, SSD storage"
+    "details": "RAM options, SSD storage"
   },
   {
     "id": "LAP0043",
@@ -492,7 +492,7 @@
     "name": "ASUS Laptop A43 Smart",
     "price": 168815,
     "rating": 4.2,
-    "details": " inches, RAM options, SSD storage"
+    "details": "RAM options, SSD storage"
   },
   {
     "id": "LAP0044",
@@ -501,7 +501,7 @@
     "name": "ASUS Laptop R44 Elite",
     "price": 74580,
     "rating": 4.9,
-    "details": " inches, RAM options, SSD storage"
+    "details": "RAM options, SSD storage"
   },
   {
     "id": "LAP0045",
@@ -510,7 +510,7 @@
     "name": "HP Laptop C45 Neo",
     "price": 39527,
     "rating": 4.0,
-    "details": " inches, RAM options, SSD storage"
+    "details": "RAM options, SSD storage"
   },
   {
     "id": "LAP0046",
@@ -519,7 +519,7 @@
     "name": "HP Laptop D46 Neo",
     "price": 31914,
     "rating": 4.1,
-    "details": " inches, RAM options, SSD storage"
+    "details": "RAM options, SSD storage"
   },
   {
     "id": "LAP0047",
@@ -528,7 +528,7 @@
     "name": "Samsung Laptop B47 Compact",
     "price": 93514,
     "rating": 5.0,
-    "details": " inches, RAM options, SSD storage"
+    "details": "RAM options, SSD storage"
   },
   {
     "id": "LAP0048",
@@ -537,7 +537,7 @@
     "name": "Lenovo Laptop B48 Compact",
     "price": 34965,
     "rating": 4.3,
-    "details": " inches, RAM options, SSD storage"
+    "details": "RAM options, SSD storage"
   },
   {
     "id": "LAP0049",
@@ -546,7 +546,7 @@
     "name": "Apple Laptop M49 Digital",
     "price": 178571,
     "rating": 4.7,
-    "details": " inches, RAM options, SSD storage"
+    "details": "RAM options, SSD storage"
   },
   {
     "id": "LAP0050",
@@ -555,7 +555,7 @@
     "name": "Dell Laptop S50 Pro",
     "price": 76011,
     "rating": 4.3,
-    "details": " inches, RAM options, SSD storage"
+    "details": "RAM options, SSD storage"
   },
   {
     "id": "LAP0051",
@@ -564,7 +564,7 @@
     "name": "Acer Laptop Z51 Pro",
     "price": 107460,
     "rating": 4.3,
-    "details": " inches, RAM options, SSD storage"
+    "details": "RAM options, SSD storage"
   },
   {
     "id": "LAP0052",
@@ -573,7 +573,7 @@
     "name": "Samsung Laptop E52 Advance",
     "price": 112090,
     "rating": 4.2,
-    "details": " inches, RAM options, SSD storage"
+    "details": "RAM options, SSD storage"
   },
   {
     "id": "LAP0053",
@@ -582,7 +582,7 @@
     "name": "Samsung Laptop T53 Prime",
     "price": 173937,
     "rating": 4.6,
-    "details": " inches, RAM options, SSD storage"
+    "details": "RAM options, SSD storage"
   },
   {
     "id": "PHN0054",
