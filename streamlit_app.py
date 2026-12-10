@@ -1,3 +1,9 @@
+"""Streamlit interface for catalogue search and multi-turn preference updates.
+
+Preferences are stored through app.py in SQLite; visible chat messages and
+current matches live in Streamlit session state for the browser session.
+"""
+
 import re
 import uuid
 
@@ -6,6 +12,7 @@ import streamlit as st
 import app
 
 
+# Configure the page before creating any Streamlit elements.
 st.set_page_config(
     page_title="ShopWise",
     page_icon="S",
@@ -14,6 +21,7 @@ st.set_page_config(
 
 app.init_database()
 
+# Streamlit reruns the script after interactions, so keep chat state per session.
 if "session_id" not in st.session_state:
     st.session_state.session_id = "streamlit-" + uuid.uuid4().hex
 if "messages" not in st.session_state:
@@ -53,6 +61,7 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
+# The sidebar shows the latest saved constraints and offers a session reset.
 with st.sidebar:
     st.title("ShopWise")
     st.caption("Conversational catalogue advisor")
@@ -86,6 +95,7 @@ with st.sidebar:
 
     st.divider()
     if st.button("Start over", use_container_width=True, key="start_over"):
+        # Clear both the saved preferences and the conversation shown in the UI.
         app.save_preference(
             st.session_state.session_id,
             {"category": None, "max_price": None, "min_price": None, "brand": None, "brands": None, "min_rating": None, "ranking_mode": "rating"},
@@ -102,12 +112,17 @@ with st.sidebar:
     st.write("Only options rated at least 4.5")
     st.write("Find the cheapest laptop")
 
+st.title("Conversational Shopping Advisor (P11)")
+st.caption("Conversational AI (S1-26_AIMLCZG521), Assignment 1, Phase I, Group ID: 96")
+
+# Keep the conversation and the current product list visible side by side.
 main_col, results_col = st.columns([1.12, 0.88], gap="large")
 
 with main_col:
-    st.title("Find the right product")
+    st.subheader("Find the right product")
     st.caption("Describe what you need. Your constraints stay active during this conversation.")
 
+    # Submitting the form processes one turn; the input is cleared afterward.
     with st.form("product_search", clear_on_submit=True):
         prompt_columns = st.columns([5, 1])
         with prompt_columns[0]:
@@ -121,13 +136,16 @@ with main_col:
 
     if submitted and prompt.strip():
         query = prompt.strip()
+        # Remember the requested display order for later follow-up turns.
         if re.search(r"\b(cheapest|lowest[- ]priced|least expensive)\b", query.lower()):
             st.session_state.sort_mode = "cheapest"
         elif re.search(r"\b(best|top[- ]rated|highest[- ]rated|rating|rated)\b", query.lower()):
             st.session_state.sort_mode = "rating"
 
+        # Store the user turn in Streamlit; the UI does not call record_turn().
         st.session_state.messages.append({"role": "user", "content": query})
         try:
+            # The shared filter parses constraints, updates SQLite, and returns matches.
             preferences, matches = app.filter_catalogue(query, st.session_state.session_id)
         except ValueError:
             matches = []
@@ -138,6 +156,7 @@ with main_col:
             else:
                 matches.sort(key=lambda product: (product["rating"], -product["price"]), reverse=True)
         st.session_state.matches = matches
+        # Format the same match list that the product panel will display.
         if st.session_state.sort_mode == "cheapest":
             from app import format_response
             response = format_response(preferences, matches)
@@ -155,6 +174,7 @@ with main_col:
 
         earlier_messages = st.session_state.messages[:-2]
         if earlier_messages:
+            # Show earlier turns newest first while keeping each user/reply pair together.
             st.markdown("### Earlier conversation")
             earlier_turns = [
                 earlier_messages[index:index + 2]
@@ -165,6 +185,7 @@ with main_col:
                     with st.chat_message(message["role"]):
                         st.markdown(message["content"])
 
+# Render product cards from the most recent submitted search.
 with results_col:
     st.subheader("Current matches")
 
