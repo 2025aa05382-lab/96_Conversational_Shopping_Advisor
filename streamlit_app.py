@@ -162,6 +162,9 @@ with main_col:
             response = format_response(preferences, matches)
         else:
             response = app.format_response(preferences, matches)
+        note = app.unsupported_note(query)
+        if note:
+            response += "\n\n" + note
         st.session_state.messages.append({"role": "assistant", "content": response})
         st.rerun()
 
