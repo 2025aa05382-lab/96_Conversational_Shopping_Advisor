@@ -1,5 +1,8 @@
 # P11 - Conversational Shopping Advisor
 
+## Overview
+The Conversational Shopping Advisor helps shoppers refine product searches over multiple turns. Its Streamlit interface uses rule-based parsing to identify category, brand, budget, and rating constraints. A catalogue-filtering function (L4) selects and ranks products from a synthetic catalogue, while SQLite session memory (L5) retains preferences across turns. The Phase I evaluation covers five functional scenarios and three edge cases, including invalid inputs and searches with no matching products.
+
 ## Team
 
 | Name | BITS ID | Coordinator | Technical responsibility (confirm with member) |
