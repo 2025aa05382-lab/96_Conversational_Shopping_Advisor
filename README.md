@@ -9,7 +9,6 @@
 | Paul J Palathingal | 2025aa05360 | No | Catalogue filtering and ranking |
 | Lokesh N Rao | 2025aa05309 | No | Tests, evidence, report and reproduction |
 
-Confirm individual responsibilities and challenge statements with all four members before submission.
 
 ## Requirements
 
@@ -17,53 +16,34 @@ Confirm individual responsibilities and challenge statements with all four membe
 - Streamlit for the web interface (`requirements.txt`)
 - Standard-library CLI dependencies require no third-party package
 
-## Run
+## Setup and Run
 
-CLI:
-
-```powershell
-cd "C:\Ganesan\Tasks\Misc\Education\3_Sem\CNV\Assignments\A1"
-& "C:\Python\Miniforge3\python.exe" app.py
-```
-
-Streamlit web app:
+From this folder, install the dependencies and start the web app:
 
 ```powershell
-cd "C:\Ganesan\Tasks\Misc\Education\3_Sem\CNV\Assignments\A1"
-& "C:\Python\Miniforge3\python.exe" -m pip install -r requirements.txt
-& "C:\Python\Miniforge3\python.exe" -m streamlit run streamlit_app.py
+py -m pip install -r requirements.txt
+py -m streamlit run streamlit_app.py
 ```
 
-Example conversation:
+Open the local URL displayed by Streamlit, usually http://localhost:8501.
+On Windows, `run_streamlit.bat` can also start the application.
 
-```text
-You: Find a laptop under 60000
-You: I prefer Dell
-You: Only options with rating at least 4.5
-You: exit
-```
-
-## Deterministic smoke test
+To run the command-line interface or its smoke scenarios:
 
 ```powershell
-& "C:\Python\Miniforge3\python.exe" app.py --test
-& "C:\Python\Miniforge3\python.exe" test_app.py
+py app.py
+py app.py --test
 ```
 
-Each CLI launch and smoke run uses a new session ID, so saved preferences from a previous process cannot affect a fresh run. During one CLI session, preferences persist between turns in SQLite.
+## Files and State
 
-## Repository structure
+- `streamlit_app.py` provides the web interface.
+- `app.py` handles parsing, SQLite preferences, filtering, and CLI responses.
+- `catalogue.json` contains synthetic product data.
+- `transcripts.txt` contains sample smoke-test output.
+- `requirements.txt` lists the web application's dependency.
 
-- `app.py` - dialogue logic, parsing, memory, catalogue filtering and CLI
-- `catalogue.json` - authorized synthetic catalogue containing 1,012 products across 19 categories
-- `test_app.py` - 25 focused unit and negative tests
-- `transcripts.txt` - five executable conversation records
-- `contribution_matrix.md` - member evidence matrix
-- `report.md` - technical report source
-- `architecture.png` and `dialogue-flow.png` - annotated diagrams embedded in the report
-- `architecture.svg` and `dialogue-flow.svg` - editable diagram sources
-- `render_diagrams.py` - optional PNG renderer (requires Pillow; not needed to run the app)
-
-## Reset state
-
-Delete `shopping.db` to clear stored local session history. It is recreated automatically; fresh CLI and smoke-test sessions are isolated even when the file remains.
+On Windows, SQLite state is stored in `shopping.db` in this folder; on other
+platforms, it is stored in the system temporary directory. A new conversation
+uses a fresh session ID. The Streamlit Start over button clears the current
+session's preferences and displayed conversation.
