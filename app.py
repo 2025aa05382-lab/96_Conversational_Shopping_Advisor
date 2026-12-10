@@ -183,8 +183,8 @@ def filter_catalogue(text, session_id, sort_mode=None):
     optional sort_mode can request cheapest-first ordering.
     """
     updates = parse_request(text)
-    # Mentioning a category clears unspecified product constraints, even if it is unchanged.
-    if updates.get("category"):
+    category = updates.get("category")
+    if category and category != get_preferences(session_id)["category"]:
         for key in ("brand", "brands", "max_price", "min_price", "min_rating"):
             if key not in updates:
                 updates[key] = None
