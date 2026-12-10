@@ -8,6 +8,7 @@ import uuid
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
+# Hosted Linux environments may not allow writes beside the application files.
 DB_PATH = (
     Path(tempfile.gettempdir()) / "cnvai_shopping.db"
     if os.name != "nt"
@@ -17,6 +18,11 @@ CATALOG_PATH = BASE_DIR / "catalogue.json"
 
 
 def init_database():
+    """Create the preferences and conversation tables, and upgrade older schemas.
+
+    Each preference row is keyed by a session ID; conversation rows record
+    individual user or assistant messages for the CLI and smoke runner.
+    """
     conn = sqlite3.connect(DB_PATH)
     conn.execute("PRAGMA foreign_keys = ON")
     conn.executescript("""
@@ -39,6 +45,7 @@ def init_database():
             created_at TEXT DEFAULT CURRENT_TIMESTAMP
         );
     """)
+    # Keep databases created by earlier versions usable when new fields are added.
     preference_columns = {row[1] for row in conn.execute("PRAGMA table_info(preferences)")}
     if "min_price" not in preference_columns:
         conn.execute("ALTER TABLE preferences ADD COLUMN min_price REAL")
@@ -51,11 +58,17 @@ def init_database():
 
 
 def load_catalogue():
+    """Read and return the product records from the local JSON catalogue."""
     with CATALOG_PATH.open("r", encoding="utf-8") as file:
         return json.load(file)
 
 
 def save_preference(session_id, updates):
+    """Merge a session's updates into SQLite, creating its preference row if needed.
+
+    Omitted fields keep their previous values; an explicit None clears a field.
+    Multiple brands are stored as JSON so they can be restored as a list.
+    """
     conn = sqlite3.connect(DB_PATH)
     current = conn.execute("SELECT * FROM preferences WHERE session_id = ?", (session_id,)).fetchone()
     if current:
@@ -84,6 +97,10 @@ def save_preference(session_id, updates):
 
 
 def get_preferences(session_id):
+    """Return saved constraints and ranking mode, or defaults for a new session.
+
+    The returned brands field is a list when multiple brands were saved.
+    """
     conn = sqlite3.connect(DB_PATH)
     row = conn.execute("SELECT category, max_price, min_price, brand, brands, min_rating, ranking_mode FROM preferences WHERE session_id = ?", (session_id,)).fetchone()
     conn.close()
@@ -95,6 +112,7 @@ def get_preferences(session_id):
 
 
 def record_turn(session_id, role, message):
+    """Append one CLI or smoke-runner message to the session's SQLite history."""
     conn = sqlite3.connect(DB_PATH)
     conn.execute("INSERT INTO conversations(session_id, role, message) VALUES (?, ?, ?)", (session_id, role, message))
     conn.commit()
@@ -102,6 +120,11 @@ def record_turn(session_id, role, message):
 
 
 def parse_request(text):
+    """Extract supported category, brand, price, and minimum-rating constraints.
+
+    Categories and brands come from the catalogue. Recognized negative prices
+    or ratings outside 1 to 5 raise ValueError; unsupported wording is ignored.
+    """
     text_lower = text.lower()
     updates = {}
     categories = sorted({product["category"] for product in load_catalogue()}, key=len, reverse=True)
@@ -153,7 +176,14 @@ def parse_request(text):
 
 
 def filter_catalogue(text, session_id, sort_mode=None):
+    """Update session preferences and return them with up to five matches.
+
+    Product constraints are applied together. A cheapest request ranks by
+    ascending price; otherwise matches default to descending rating. The
+    optional sort_mode can request cheapest-first ordering.
+    """
     updates = parse_request(text)
+    # Mentioning a category clears unspecified product constraints, even if it is unchanged.
     if updates.get("category"):
         for key in ("brand", "brands", "max_price", "min_price", "min_rating"):
             if key not in updates:
@@ -185,6 +215,7 @@ def filter_catalogue(text, session_id, sort_mode=None):
         if preferences["min_rating"] is not None and product["rating"] < preferences["min_rating"]:
             continue
         matches.append(product)
+    # Use rating as the default order, with price as the tie-breaker.
     if sort_mode == "cheapest" or preferences.get("ranking_mode") == "cheapest":
         matches.sort(key=lambda item: (item["price"], -item["rating"]))
     else:
@@ -193,6 +224,7 @@ def filter_catalogue(text, session_id, sort_mode=None):
 
 
 def format_response(preferences, matches):
+    """Summarize active constraints and products, or explain that none matched."""
     parts = []
     active = []
     if preferences["category"]:
@@ -219,6 +251,11 @@ def format_response(preferences, matches):
 
 
 def respond(session_id, text):
+    """Process and log one CLI turn, returning a formatted response or validation error.
+
+    Both the user message and the assistant response are saved in SQLite.
+    The Streamlit interface calls the filter and formatter directly instead.
+    """
     record_turn(session_id, "user", text)
     try:
         preferences, matches = filter_catalogue(text, session_id)
@@ -230,6 +267,7 @@ def respond(session_id, text):
 
 
 def run_cli():
+    """Start an interactive conversation with a fresh session until exit or quit."""
     print("Conversational Shopping Advisor (P11)")
     print("Type 'exit' to quit. Example: 'Find a laptop under 60000'.")
     session_id = "cli-" + uuid.uuid4().hex
@@ -243,6 +281,11 @@ def run_cli():
 
 
 def self_test():
+    """Print expected conditions and actual responses for eight smoke scenarios.
+
+    This function reports output for inspection; it does not assert pass/fail.
+    """
+    # Keep the first three turns together and give other scenarios fresh sessions.
     run_id = uuid.uuid4().hex
     cases = [
         ("S1 budget search", "Find a laptop under 60000", "all products are laptops priced at or below INR 60,000", "functional"),
