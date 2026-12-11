@@ -1,0 +1,3 @@
+Microsoft Stream recording (Assignment 1, Phase I, Group 96)
+URL: [STREAM_URL]
+Status: pending upload. Replace the URL, test playback and faculty permissions, then update the report (Section 9.2).
