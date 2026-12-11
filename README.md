@@ -6,7 +6,7 @@
 
 - Streamlit: https://96conversationalshoppingadvisor-apve3vlgpjtk2hfaj5xuos.streamlit.app/
 
-- Streams link (video): [https://96conversationalshoppingadvisor-apve3vlgpjtk2hfaj5xuos.streamlit.app/](https://wilpbitspilaniacin0-my.sharepoint.com/personal/2025aa05409_wilp_bits-pilani_ac_in/_layouts/15/stream.aspx?id=%2Fpersonal%2F2025aa05409%5Fwilp%5Fbits%2Dpilani%5Fac%5Fin%2FDocuments%2F96%5FConversational%5FShopping%5FAdvisor%2Emp4&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&ga=1&LOF=1&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2Ef0ffe05b%2De623%2D4a6f%2D8cb5%2D1555f17637e9)
+- Streams link (video): [Streams link (video)](https://wilpbitspilaniacin0-my.sharepoint.com/personal/2025aa05409_wilp_bits-pilani_ac_in/_layouts/15/stream.aspx?id=%2Fpersonal%2F2025aa05409%5Fwilp%5Fbits%2Dpilani%5Fac%5Fin%2FDocuments%2F96%5FConversational%5FShopping%5FAdvisor%2Emp4&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&ga=1&LOF=1&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2Ef0ffe05b%2De623%2D4a6f%2D8cb5%2D1555f17637e9)
 
 ## Purpose
 
