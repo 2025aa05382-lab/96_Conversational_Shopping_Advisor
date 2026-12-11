@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1540" height="950" viewBox="0 0 1540 950"><rect width="1540" height="950" fill="#f4f1ea"/>
+<style>
+  text { font-family: "Segoe UI", Arial, sans-serif; fill: #17231d; }
+  .title { font-size: 28px; font-weight: 700; }
+  .hd { font-size: 19px; font-weight: 700; fill: #ffffff; }
+  .t { font-size: 17px; }
+  .s { font-size: 15px; fill: #3c4a42; }
+  .code { font-family: Consolas, "Courier New", monospace; font-size: 16px; font-weight: 600; }
+  .box { fill: #ffffff; stroke: #173f35; stroke-width: 2.5; }
+  .hdbox { fill: #173f35; }
+  .store { fill: #fff8e6; stroke: #8a5c12; stroke-width: 2.5; }
+  .storehd { fill: #8a5c12; }
+  .arrow { stroke: #173f35; stroke-width: 2.5; fill: none; marker-end: url(#a); }
+  .rd { stroke: #1b7f3b; stroke-width: 2.5; fill: none; marker-end: url(#ag); }
+  .wr { stroke: #c2570c; stroke-width: 2.5; fill: none; marker-end: url(#ao); }
+  .er { stroke: #b3261e; stroke-width: 2.5; stroke-dasharray: 7 5; fill: none; marker-end: url(#ar); }
+  .bgreen { fill: #1b7f3b; } .borange { fill: #c2570c; } .bred { fill: #b3261e; }
+  .badge { font-size: 13px; font-weight: 700; fill: #ffffff; }
+  .redtxt { font-size: 15px; fill: #b3261e; font-weight: 600; }
+</style>
+<defs>
+  <marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#173f35"/></marker>
+  <marker id="ag" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#1b7f3b"/></marker>
+  <marker id="ao" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#c2570c"/></marker>
+  <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#b3261e"/></marker>
+</defs>
+<text x="30" y="42" text-anchor="start" class="title">Overall architecture: input, orchestration, memory, tool and validated output</text>
+<rect x="1090" y="60" width="88.0" height="21" rx="10" class="bgreen"/><text x="1134.0" y="75" text-anchor="middle" class="badge">STATE READ</text>
+<rect x="1220" y="60" width="95.6" height="21" rx="10" class="borange"/><text x="1267.8" y="75" text-anchor="middle" class="badge">STATE WRITE</text>
+<rect x="1360" y="60" width="88.0" height="21" rx="10" class="bred"/><text x="1404.0" y="75" text-anchor="middle" class="badge">ERROR PATH</text>
+<rect x="20" y="330" width="150" height="120" rx="8" class="box"/>
+<rect x="20" y="330" width="150" height="34" rx="8" class="hdbox"/>
+<text x="95.0" y="354" text-anchor="middle" class="hd">Shopper</text>
+<text x="95.0" y="388" text-anchor="middle" class="t">Types a</text>
+<text x="95.0" y="411" text-anchor="middle" class="t">shopping request</text>
+<path d="M170 370 L210 370" class="arrow"/>
+<path d="M210 425 L170 425" class="arrow"/>
+<rect x="210" y="110" width="320" height="780" rx="8" class="box"/>
+<rect x="210" y="110" width="320" height="34" rx="8" class="hdbox"/>
+<text x="370.0" y="134" text-anchor="middle" class="hd">Streamlit UI</text>
+<text x="370.0" y="168" text-anchor="middle" class="code">streamlit_app.py</text>
+<text x="370.0" y="191" text-anchor="middle" class="t"></text>
+<text x="370.0" y="214" text-anchor="middle" class="t">1. Search form (prompt)</text>
+<text x="370.0" y="237" text-anchor="middle" class="s">empty prompts are ignored</text>
+<text x="370.0" y="260" text-anchor="middle" class="t"></text>
+<text x="370.0" y="283" text-anchor="middle" class="t">2. Unique session_id</text>
+<text x="370.0" y="306" text-anchor="middle" class="s">one per browser session</text>
+<text x="370.0" y="329" text-anchor="middle" class="t"></text>
+<text x="370.0" y="352" text-anchor="middle" class="t">3. Chat + product cards</text>
+<text x="370.0" y="375" text-anchor="middle" class="s">shows the validated reply</text>
+<text x="370.0" y="398" text-anchor="middle" class="t"></text>
+<text x="370.0" y="421" text-anchor="middle" class="t">4. Start over button</text>
+<text x="370.0" y="444" text-anchor="middle" class="s">clears saved preferences</text>
+<rect x="225" y="600" width="290" height="150" rx="8" class="box"/>
+<text x="370.0" y="626" text-anchor="middle" class="t">UI state (st.session_state)</text>
+<text x="370.0" y="649" text-anchor="middle" class="s">messages, matches,</text>
+<text x="370.0" y="672" text-anchor="middle" class="s">sort_mode, active_preferences</text>
+<text x="370.0" y="695" text-anchor="middle" class="s">read for display, set each turn</text>
+<rect x="235" y="589" width="171.6" height="21" rx="10" class="bgreen"/><text x="320.8" y="604" text-anchor="middle" class="badge">STATE READ/WRITE (UI)</text>
+<rect x="650" y="110" width="480" height="780" rx="8" class="box"/>
+<rect x="650" y="110" width="480" height="34" rx="8" class="hdbox"/>
+<text x="890" y="134" text-anchor="middle" class="hd">Application logic (app.py)</text>
+<rect x="670" y="160" width="440" height="130" rx="8" class="box"/>
+<rect x="670" y="160" width="440" height="34" rx="8" class="hdbox"/>
+<text x="890.0" y="184" text-anchor="middle" class="hd">Input preprocessing + validation</text>
+<text x="890.0" y="218" text-anchor="middle" class="code">parse_request()</text>
+<text x="890.0" y="241" text-anchor="middle" class="s">regex: category, brand, price, rating</text>
+<text x="890.0" y="264" text-anchor="middle" class="s">rejects bad rating, negative price, unknown item</text>
+<rect x="670" y="320" width="440" height="130" rx="8" class="box"/>
+<rect x="670" y="320" width="440" height="34" rx="8" class="hdbox"/>
+<text x="890.0" y="344" text-anchor="middle" class="hd">Orchestrator / decision flow</text>
+<text x="890.0" y="378" text-anchor="middle" class="code">filter_catalogue()</text>
+<text x="890.0" y="401" text-anchor="middle" class="s">category change clears stale values</text>
+<text x="890.0" y="424" text-anchor="middle" class="s">ranking: cheapest or rating</text>
+<rect x="670" y="480" width="440" height="100" rx="8" class="box"/>
+<rect x="670" y="480" width="440" height="34" rx="8" class="hdbox"/>
+<text x="890.0" y="504" text-anchor="middle" class="hd">L4 tool: filter and ranking</text>
+<text x="890.0" y="538" text-anchor="middle" class="t">all active constraints applied</text>
+<text x="890.0" y="561" text-anchor="middle" class="s">sorted, top 5 returned</text>
+<rect x="670" y="610" width="440" height="130" rx="8" class="box"/>
+<rect x="670" y="610" width="440" height="34" rx="8" class="hdbox"/>
+<text x="890.0" y="634" text-anchor="middle" class="hd">Output validation + responses</text>
+<text x="890.0" y="668" text-anchor="middle" class="code">format_response()</text>
+<text x="890.0" y="691" text-anchor="middle" class="t">unsupported_note(), error_response()</text>
+<text x="890.0" y="714" text-anchor="middle" class="s">only products meeting the constraints</text>
+<rect x="670" y="770" width="440" height="100" rx="8" class="box"/>
+<rect x="670" y="770" width="440" height="34" rx="8" class="hdbox"/>
+<text x="890.0" y="794" text-anchor="middle" class="hd">CLI path only</text>
+<text x="890.0" y="828" text-anchor="middle" class="code">respond() + record_turn()</text>
+<text x="890.0" y="851" text-anchor="middle" class="s">logs user and assistant turns</text>
+<rect x="1230" y="320" width="290" height="130" rx="8" class="store"/>
+<rect x="1230" y="320" width="290" height="34" rx="8" class="storehd"/>
+<text x="1375.0" y="344" text-anchor="middle" class="hd">SQLite: preferences (L5)</text>
+<text x="1375.0" y="378" text-anchor="middle" class="t">one row per session_id</text>
+<text x="1375.0" y="401" text-anchor="middle" class="s">category, brand(s), prices,</text>
+<text x="1375.0" y="424" text-anchor="middle" class="s">min rating, ranking_mode</text>
+<rect x="1230" y="480" width="290" height="100" rx="8" class="store"/>
+<rect x="1230" y="480" width="290" height="34" rx="8" class="storehd"/>
+<text x="1375.0" y="504" text-anchor="middle" class="hd">catalogue.json (L4 data)</text>
+<text x="1375.0" y="538" text-anchor="middle" class="t">1,012 synthetic products</text>
+<text x="1375.0" y="561" text-anchor="middle" class="s">19 categories, read-only</text>
+<rect x="1230" y="770" width="290" height="100" rx="8" class="store"/>
+<rect x="1230" y="770" width="290" height="34" rx="8" class="storehd"/>
+<text x="1375.0" y="794" text-anchor="middle" class="hd">SQLite: conversations</text>
+<text x="1375.0" y="828" text-anchor="middle" class="t">CLI turn log</text>
+<text x="1375.0" y="851" text-anchor="middle" class="s">not used by Streamlit</text>
+<path d="M530 205 L670 205" class="arrow"/>
+<text x="600" y="196" text-anchor="middle" class="s">prompt</text>
+<path d="M670 255 L530 255" class="er"/>
+<text x="600" y="280" text-anchor="middle" class="redtxt">error text</text>
+<path d="M890 290 L890 320" class="arrow"/>
+<path d="M1110 360 L1230 360" class="wr"/>
+<rect x="1128" y="332" width="50.0" height="21" rx="10" class="borange"/><text x="1153.0" y="347" text-anchor="middle" class="badge">WRITE</text>
+<path d="M1230 415 L1110 415" class="rd"/>
+<rect x="1128" y="425" width="42.4" height="21" rx="10" class="bgreen"/><text x="1149.2" y="440" text-anchor="middle" class="badge">READ</text>
+<path d="M890 450 L890 480" class="arrow"/>
+<path d="M1110 530 L1230 530" class="rd"/>
+<rect x="1128" y="502" width="42.4" height="21" rx="10" class="bgreen"/><text x="1149.2" y="517" text-anchor="middle" class="badge">READ</text>
+<path d="M890 580 L890 610" class="arrow"/>
+<path d="M670 675 L530 675" class="arrow"/>
+<text x="600" y="666" text-anchor="middle" class="s">reply+cards</text>
+<path d="M1110 820 L1230 820" class="wr"/>
+<rect x="1128" y="792" width="50.0" height="21" rx="10" class="borange"/><text x="1153.0" y="807" text-anchor="middle" class="badge">WRITE</text>
+<path d="M1375 655 L1375 582" class="er"/>
+<text x="1375" y="680" text-anchor="middle" class="redtxt">F5: if this file is missing,</text>
+<text x="1375" y="701" text-anchor="middle" class="redtxt">FileNotFoundError is raised</text>
+<text x="1375" y="722" text-anchor="middle" class="redtxt">and not handled</text>
+<text x="30" y="915" text-anchor="start" class="s">Retained between turns: category, brand(s), price limits, minimum rating, ranking mode (SQLite, keyed by session_id).</text>
+<text x="30" y="935" text-anchor="start" class="s">Chat messages, current matches and sort mode live only in Streamlit session state.</text></svg>

@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="960" viewBox="0 0 1500 960"><rect width="1500" height="960" fill="#f4f1ea"/>
+<style>
+  text { font-family: "Segoe UI", Arial, sans-serif; fill: #17231d; }
+  .title { font-size: 28px; font-weight: 700; }
+  .hd { font-size: 19px; font-weight: 700; fill: #ffffff; }
+  .t { font-size: 17px; }
+  .s { font-size: 15px; fill: #3c4a42; }
+  .code { font-family: Consolas, "Courier New", monospace; font-size: 16px; font-weight: 600; }
+  .box { fill: #ffffff; stroke: #173f35; stroke-width: 2.5; }
+  .hdbox { fill: #173f35; }
+  .store { fill: #fff8e6; stroke: #8a5c12; stroke-width: 2.5; }
+  .storehd { fill: #8a5c12; }
+  .arrow { stroke: #173f35; stroke-width: 2.5; fill: none; marker-end: url(#a); }
+  .rd { stroke: #1b7f3b; stroke-width: 2.5; fill: none; marker-end: url(#ag); }
+  .wr { stroke: #c2570c; stroke-width: 2.5; fill: none; marker-end: url(#ao); }
+  .er { stroke: #b3261e; stroke-width: 2.5; stroke-dasharray: 7 5; fill: none; marker-end: url(#ar); }
+  .bgreen { fill: #1b7f3b; } .borange { fill: #c2570c; } .bred { fill: #b3261e; }
+  .badge { font-size: 13px; font-weight: 700; fill: #ffffff; }
+  .redtxt { font-size: 15px; fill: #b3261e; font-weight: 600; }
+</style>
+<defs>
+  <marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#173f35"/></marker>
+  <marker id="ag" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#1b7f3b"/></marker>
+  <marker id="ao" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#c2570c"/></marker>
+  <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#b3261e"/></marker>
+</defs>
+<text x="30" y="42" text-anchor="start" class="title">Component flow for one turn: goal/action loop, state read/write, validation and error paths</text>
+<rect x="1090" y="60" width="88.0" height="21" rx="10" class="bgreen"/><text x="1134.0" y="75" text-anchor="middle" class="badge">STATE READ</text>
+<rect x="1220" y="60" width="95.6" height="21" rx="10" class="borange"/><text x="1267.8" y="75" text-anchor="middle" class="badge">STATE WRITE</text>
+<rect x="1360" y="60" width="88.0" height="21" rx="10" class="bred"/><text x="1404.0" y="75" text-anchor="middle" class="badge">ERROR PATH</text>
+<rect x="40" y="120" width="220" height="100" rx="8" class="box"/>
+<rect x="40" y="120" width="220" height="34" rx="8" class="hdbox"/>
+<text x="150.0" y="144" text-anchor="middle" class="hd">1  User turn</text>
+<text x="150.0" y="178" text-anchor="middle" class="t">Prompt text</text>
+<text x="150.0" y="201" text-anchor="middle" class="s">Streamlit form or CLI</text>
+<rect x="330" y="120" width="340" height="100" rx="8" class="box"/>
+<rect x="330" y="120" width="340" height="34" rx="8" class="hdbox"/>
+<text x="500.0" y="144" text-anchor="middle" class="hd">2  Preprocess and parse</text>
+<text x="500.0" y="178" text-anchor="middle" class="code">parse_request()</text>
+<text x="500.0" y="201" text-anchor="middle" class="s">regex + catalogue vocabulary</text>
+<polygon points="850,115.0 950.0,170 850,225.0 750.0,170" class="box"/>
+<text x="850" y="165.0" text-anchor="middle" class="t">Constraints</text>
+<text x="850" y="187.0" text-anchor="middle" class="t">valid?</text>
+<rect x="1020" y="120" width="440" height="100" rx="8" class="box"/>
+<rect x="1020" y="120" width="440" height="34" rx="8" class="hdbox"/>
+<text x="1240.0" y="144" text-anchor="middle" class="hd">Error path (validation)</text>
+<text x="1240.0" y="178" text-anchor="middle" class="code">error_response()</text>
+<text x="1240.0" y="201" text-anchor="middle" class="s">bad item/rating/price; state kept</text>
+<path d="M260 170 L330 170" class="arrow"/>
+<path d="M670 170 L750 170" class="arrow"/>
+<path d="M950 170 L1020 170" class="er"/>
+<text x="985" y="160" text-anchor="middle" class="redtxt">no</text>
+<path d="M850 225 L850 290" class="arrow"/>
+<text x="865" y="262" text-anchor="start" class="s">yes</text>
+<rect x="740" y="290" width="220" height="100" rx="8" class="box"/>
+<rect x="740" y="290" width="220" height="34" rx="8" class="hdbox"/>
+<text x="850.0" y="314" text-anchor="middle" class="hd">3  Read memory</text>
+<text x="850.0" y="348" text-anchor="middle" class="code">get_preferences()</text>
+<text x="850.0" y="371" text-anchor="middle" class="s">saved category</text>
+<rect x="748" y="266" width="88.0" height="21" rx="10" class="bgreen"/><text x="792.0" y="281" text-anchor="middle" class="badge">STATE READ</text>
+<polygon points="540,285.0 655.0,340 540,395.0 425.0,340" class="box"/>
+<text x="540" y="335.0" text-anchor="middle" class="t">Category</text>
+<text x="540" y="357.0" text-anchor="middle" class="t">changed?</text>
+<rect x="60" y="290" width="270" height="100" rx="8" class="box"/>
+<rect x="60" y="290" width="270" height="34" rx="8" class="hdbox"/>
+<text x="195.0" y="314" text-anchor="middle" class="hd">4  Clear stale values</text>
+<text x="195.0" y="348" text-anchor="middle" class="t">brand, price, rating</text>
+<text x="195.0" y="371" text-anchor="middle" class="s">set to None unless restated</text>
+<path d="M740 340 L655 340" class="arrow"/>
+<path d="M425 340 L330 340" class="arrow"/>
+<text x="378" y="330" text-anchor="middle" class="s">yes</text>
+<path d="M540 395 L540 420 L195 420" stroke="#173f35" stroke-width="2.5" fill="none"/>
+<text x="555" y="415" text-anchor="start" class="s">no</text>
+<path d="M195 390 L195 460" class="arrow"/>
+<rect x="1020" y="290" width="280" height="100" rx="8" class="box" style="stroke:#b3261e;stroke-dasharray:7 5"/>
+<rect x="1020" y="290" width="280" height="34" rx="8" class="hdbox"/>
+<text x="1160.0" y="314" text-anchor="middle" class="hd">Tool failure (F5)</text>
+<text x="1160.0" y="348" text-anchor="middle" class="t">catalogue.json missing</text>
+<text x="1160.0" y="371" text-anchor="middle" class="s">FileNotFoundError, not handled</text>
+<path d="M1150 460 L1150 392" class="er"/>
+<rect x="60" y="460" width="270" height="100" rx="8" class="box"/>
+<rect x="60" y="460" width="270" height="34" rx="8" class="hdbox"/>
+<text x="195.0" y="484" text-anchor="middle" class="hd">5  Set ranking mode</text>
+<text x="195.0" y="518" text-anchor="middle" class="t">cheapest if asked,</text>
+<text x="195.0" y="541" text-anchor="middle" class="s">otherwise rating</text>
+<rect x="390" y="460" width="270" height="100" rx="8" class="box"/>
+<rect x="390" y="460" width="270" height="34" rx="8" class="hdbox"/>
+<text x="525.0" y="484" text-anchor="middle" class="hd">6  Save memory</text>
+<text x="525.0" y="518" text-anchor="middle" class="code">save_preference()</text>
+<text x="525.0" y="541" text-anchor="middle" class="s">merge new constraints</text>
+<rect x="398" y="436" width="95.6" height="21" rx="10" class="borange"/><text x="445.8" y="451" text-anchor="middle" class="badge">STATE WRITE</text>
+<rect x="720" y="460" width="270" height="100" rx="8" class="box"/>
+<rect x="720" y="460" width="270" height="34" rx="8" class="hdbox"/>
+<text x="855.0" y="484" text-anchor="middle" class="hd">7  Re-read memory</text>
+<text x="855.0" y="518" text-anchor="middle" class="code">get_preferences()</text>
+<text x="855.0" y="541" text-anchor="middle" class="s">merged active constraints</text>
+<rect x="728" y="436" width="88.0" height="21" rx="10" class="bgreen"/><text x="772.0" y="451" text-anchor="middle" class="badge">STATE READ</text>
+<rect x="1020" y="460" width="280" height="100" rx="8" class="box"/>
+<rect x="1020" y="460" width="280" height="34" rx="8" class="hdbox"/>
+<text x="1160.0" y="484" text-anchor="middle" class="hd">8  Catalogue filter (L4)</text>
+<text x="1160.0" y="518" text-anchor="middle" class="code">load_catalogue()</text>
+<text x="1160.0" y="541" text-anchor="middle" class="s">all constraints together</text>
+<path d="M330 510 L390 510" class="arrow"/>
+<path d="M660 510 L720 510" class="arrow"/>
+<path d="M990 510 L1020 510" class="arrow"/>
+<rect x="1020" y="630" width="280" height="100" rx="8" class="box"/>
+<rect x="1020" y="630" width="280" height="34" rx="8" class="hdbox"/>
+<text x="1160.0" y="654" text-anchor="middle" class="hd">9  Rank and cut</text>
+<text x="1160.0" y="688" text-anchor="middle" class="t">price ascending if cheapest,</text>
+<text x="1160.0" y="711" text-anchor="middle" class="s">else rating descending, top 5</text>
+<rect x="660" y="630" width="300" height="100" rx="8" class="box"/>
+<rect x="660" y="630" width="300" height="34" rx="8" class="hdbox"/>
+<text x="810.0" y="654" text-anchor="middle" class="hd">10  Format reply</text>
+<text x="810.0" y="688" text-anchor="middle" class="code">format_response()</text>
+<text x="810.0" y="711" text-anchor="middle" class="s">match list or no-match text</text>
+<path d="M1160 560 L1160 630" class="arrow"/>
+<path d="M1020 685 L960 685" class="arrow"/>
+<rect x="60" y="800" width="1240" height="120" rx="8" class="box"/>
+<rect x="60" y="800" width="1240" height="34" rx="8" class="hdbox"/>
+<text x="680.0" y="824" text-anchor="middle" class="hd">11  Validated output to the user</text>
+<text x="680.0" y="858" text-anchor="middle" class="t">Streamlit: chat reply, product cards, sidebar preferences.   CLI: text reply; record_turn() logs both turns to SQLite.</text>
+<text x="680.0" y="881" text-anchor="middle" class="s">UI state set: messages, matches, sort_mode, active_preferences (STATE WRITE, UI only)</text>
+<text x="680.0" y="904" text-anchor="middle" class="s">Next turn starts again at step 1 with the same session_id, so saved preferences carry forward.</text>
+<path d="M810 730 L810 800" class="arrow"/>
+<path d="M1440 220 L1440 860 L1300 860" class="er"/>
+<text x="1430" y="520" text-anchor="end" class="redtxt">error text</text>
+<text x="30" y="950" text-anchor="start" class="s">Goal: return only products that meet every active constraint.  Loop: observe the prompt, decide, act (save, read, filter), respond, keep state.</text></svg>
