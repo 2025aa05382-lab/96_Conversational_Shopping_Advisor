@@ -1,0 +1,129 @@
+﻿EXTRA TESTS (python extra_tests.py)
+
+=== R1 mobile alias
+You: Find laptops under 60000
+Preferences: category laptop, budget <= INR 60,000.
+Top matches:
+1. dell Dell Laptop X09 Max - INR 49,250; rating 4.8; RAM options, SSD storage
+2. dell Inspiron 14 - INR 55,990; rating 4.6; 14-inch, 16 GB RAM, 512 GB SSD
+3. hp Pavilion 15 - INR 57,990; rating 4.5; 15-inch, 16 GB RAM, 512 GB SSD
+4. lenovo IdeaPad Slim - INR 49,500; rating 4.4; 14-inch, 8 GB RAM, 512 GB SSD
+5. dell Dell Laptop B15 One - INR 54,607; rating 4.4; RAM options, SSD storage
+You: Find cheapest mobile
+Preferences: category phone.
+Top matches:
+1. apple Apple Phone X78 Essential - INR 9,996; rating 4.3; GB RAM, GB storage, 5G
+2. apple Apple Phone X67 Essential - INR 10,630; rating 4.6; GB RAM, GB storage, 5G
+3. google Google Phone E77 Core - INR 11,545; rating 4.0; GB RAM, GB storage, 5G
+4. oneplus OnePlus Phone C98 Digital - INR 16,884; rating 3.8; GB RAM, GB storage, 5G
+5. google Google Phone Z87 Max - INR 22,300; rating 4.8; GB RAM, GB storage, 5G
+
+=== R2 multi-brand watches then reset
+You: Find the cheapest Samsung and Apple watches
+Preferences: category watch, brands samsung and apple.
+Top matches:
+1. samsung Samsung Watch Z32 Essential - INR 5,961; rating 4.4; AMOLED, GPS, fitness tracking
+2. apple Apple Watch E16 Prime - INR 7,239; rating 4.5; AMOLED, GPS, fitness tracking
+3. samsung Samsung Watch X62 Elite - INR 8,557; rating 4.2; AMOLED, GPS, fitness tracking
+4. samsung Samsung Watch D42 Compact - INR 12,596; rating 4.4; AMOLED, GPS, fitness tracking
+5. apple Apple Watch C28 Elite - INR 18,449; rating 3.9; AMOLED, GPS, fitness tracking
+[Start over: saved preferences cleared]
+You: Under 60000
+Preferences: budget <= INR 60,000.
+Top matches:
+1. oneplus OnePlus Earbuds E80 Neo - INR 1,735; rating 5.0; Wireless, noise control, battery case
+2. anker Anker Headphones E59 Lite - INR 2,523; rating 5.0; Wireless, battery life
+3. ugreen UGREEN Charger A82 Series - INR 3,828; rating 5.0; Fast charging, USB-C
+4. boat boAt Power-Bank X05 Ultra - INR 4,636; rating 5.0; Fast charging, portable
+5. redmi Redmi Power-Bank C46 Advance - INR 4,714; rating 5.0; Fast charging, portable
+
+=== R3 ranking across turns
+You: Find the cheapest laptop
+Preferences: category laptop.
+Top matches:
+1. hp HP Laptop D46 Neo - INR 31,914; rating 4.1; RAM options, SSD storage
+2. samsung Samsung Laptop Z07 Lite - INR 33,678; rating 4.2; RAM options, SSD storage
+3. lenovo Lenovo Laptop B48 Compact - INR 34,965; rating 4.3; RAM options, SSD storage
+4. lenovo Lenovo Laptop R18 Ultra - INR 37,449; rating 3.8; RAM options, SSD storage
+5. hp HP Laptop C45 Neo - INR 39,527; rating 4.0; RAM options, SSD storage
+You: I prefer Lenovo
+Preferences: category laptop, brand lenovo.
+Top matches:
+1. lenovo Lenovo Laptop B48 Compact - INR 34,965; rating 4.3; RAM options, SSD storage
+2. lenovo Lenovo Laptop R18 Ultra - INR 37,449; rating 3.8; RAM options, SSD storage
+3. lenovo IdeaPad Slim - INR 49,500; rating 4.4; 14-inch, 8 GB RAM, 512 GB SSD
+4. lenovo Lenovo Laptop R04 Plus - INR 56,889; rating 4.4; RAM options, SSD storage
+5. lenovo Lenovo Laptop S13 Pro - INR 71,093; rating 4.0; RAM options, SSD storage
+
+=== E4 unsupported product
+You: Find a refrigerator under 60000
+Sorry, I can't search for "refrigerator" because it is not in the catalogue. Supported categories: camera, charger, earbuds, gaming-console, headphones, keyboard, laptop, monitor, mouse, phone, power-bank, printer, router, smart-home, speaker, storage, tablet, tv, watch. Your saved preferences were not changed.
+
+=== E5 misspelled category
+You: Find a lapptop under 60000
+Sorry, I can't search for "lapptop" because it is not in the catalogue. Supported categories: camera, charger, earbuds, gaming-console, headphones, keyboard, laptop, monitor, mouse, phone, power-bank, printer, router, smart-home, speaker, storage, tablet, tv, watch. Your saved preferences were not changed.
+
+=== F1 price written as 50k
+You: Find a laptop under 50k
+Preferences: category laptop, budget <= INR 50.
+No catalogue items match all constraints.
+
+=== F2 price range with between
+You: Find a laptop between 30000 and 50000
+Preferences: category laptop.
+Top matches:
+1. samsung Samsung Laptop B47 Compact - INR 93,514; rating 5.0; RAM options, SSD storage
+2. lenovo Lenovo Laptop C23 Pro - INR 112,489; rating 5.0; RAM options, SSD storage
+3. asus ASUS Laptop R44 Elite - INR 74,580; rating 4.9; RAM options, SSD storage
+4. asus ASUS Laptop M29 Max - INR 100,423; rating 4.9; RAM options, SSD storage
+5. lenovo Lenovo Laptop D37 Core - INR 159,645; rating 4.9; RAM options, SSD storage
+
+=== F3 negated brand
+You: Find a laptop under 60000
+Preferences: category laptop, budget <= INR 60,000.
+Top matches:
+1. dell Dell Laptop X09 Max - INR 49,250; rating 4.8; RAM options, SSD storage
+2. dell Inspiron 14 - INR 55,990; rating 4.6; 14-inch, 16 GB RAM, 512 GB SSD
+3. hp Pavilion 15 - INR 57,990; rating 4.5; 15-inch, 16 GB RAM, 512 GB SSD
+4. lenovo IdeaPad Slim - INR 49,500; rating 4.4; 14-inch, 8 GB RAM, 512 GB SSD
+5. dell Dell Laptop B15 One - INR 54,607; rating 4.4; RAM options, SSD storage
+You: Not Dell
+Preferences: category laptop, brand dell, budget <= INR 60,000.
+Top matches:
+1. dell Dell Laptop X09 Max - INR 49,250; rating 4.8; RAM options, SSD storage
+2. dell Inspiron 14 - INR 55,990; rating 4.6; 14-inch, 16 GB RAM, 512 GB SSD
+3. dell Dell Laptop B15 One - INR 54,607; rating 4.4; RAM options, SSD storage
+4. dell Dell Laptop C14 Essential - INR 57,871; rating 3.9; RAM options, SSD storage
+
+=== F4 cheap without cheapest
+You: Show me cheap phones
+Preferences: category phone.
+Top matches:
+1. motorola Motorola Phone B91 Pro - INR 74,508; rating 5.0; GB RAM, GB storage, 5G
+2. nothing Nothing Phone R69 One - INR 98,478; rating 5.0; GB RAM, GB storage, 5G
+3. google Google Phone Z87 Max - INR 22,300; rating 4.8; GB RAM, GB storage, 5G
+4. samsung Samsung Phone D90 Digital - INR 26,623; rating 4.8; GB RAM, GB storage, 5G
+5. apple Apple Phone E92 Elite - INR 43,965; rating 4.8; GB RAM, GB storage, 5G
+
+=== L5 memory evidence: preferences row after each S1-S3 turn
+After: Find a laptop under 60000
+  {"category": "laptop", "max_price": 60000.0, "min_price": null, "brand": null, "brands": null, "min_rating": null, "ranking_mode": "rating"}
+After: I prefer Dell
+  {"category": "laptop", "max_price": 60000.0, "min_price": null, "brand": "dell", "brands": null, "min_rating": null, "ranking_mode": "rating"}
+After: Only options with rating at least 4.5
+  {"category": "laptop", "max_price": 60000.0, "min_price": null, "brand": "dell", "brands": null, "min_rating": 4.5, "ranking_mode": "rating"}
+conversations rows for this session:
+  user: Find a laptop under 60000
+  assistant: Preferences: category laptop, budget <= INR 60,000. | Top matc
+  user: I prefer Dell
+  assistant: Preferences: category laptop, brand dell, budget <= INR 60,0
+  user: Only options with rating at least 4.5
+  assistant: Preferences: category laptop, brand dell, budget <= INR 60,0
+
+=== Latency: 200 turns of respond() on this machine
+mean 64.2 ms, median 35.4 ms, p95 47.9 ms, max 4805.9 ms
+
+=== F5 catalogue file missing (tool failure)
+You: Find a laptop under 60000
+EXCEPTION FileNotFoundError: [Errno 2] No such file or directory: 'missing_catalogue.json'
+
