@@ -2,10 +2,30 @@ import io
 import json
 import tempfile
 import unittest
+import uuid
 from contextlib import redirect_stdout
 from pathlib import Path
+from unittest import mock
+import sys
+
+SRC_DIR = Path(__file__).resolve().parent.parent / "src"
+sys.path.insert(0, str(SRC_DIR))
 
 import app
+
+try:
+    from streamlit.testing.v1 import AppTest
+except ImportError:  # Streamlit is only needed for the web interface tests.
+    AppTest = None
+
+DEFAULT_PREFERENCES = {
+    "category": None, "max_price": None, "min_price": None, "brand": None,
+    "brands": None, "min_rating": None, "ranking_mode": "rating",
+}
+
+
+def unique_session(name):
+    return "unit-" + name + "-" + uuid.uuid4().hex
 
 
 class ShoppingAdvisorTests(unittest.TestCase):
@@ -186,6 +206,58 @@ class ShoppingAdvisorTests(unittest.TestCase):
         response = app.respond("unit-invalid-rating", "Find laptops with rating at least 50")
         self.assertIn("rating must be between 1 and 5", response)
 
+    def test_unsupported_category_keeps_saved_preferences(self):
+        session_id = unique_session("unsupported-saved")
+        app.respond(session_id, "Find Apple earbuds under 30000")
+        saved = app.get_preferences(session_id)
+        response = app.respond(session_id, "find water bottle under 60000")
+        self.assertIn('can\'t search for "water bottle"', response)
+        self.assertNotIn("Top matches", response)
+        self.assertEqual(app.get_preferences(session_id), saved)
+        self.assertEqual(saved["category"], "earbuds")
+        self.assertEqual(saved["brand"], "apple")
+        self.assertEqual(saved["max_price"], 30000)
+
+    def test_unsupported_category_fresh_session(self):
+        session_id = unique_session("unsupported-fresh")
+        response = app.respond(session_id, "find water bottle under 60000")
+        self.assertIn('can\'t search for "water bottle"', response)
+        self.assertNotIn("Top matches", response)
+        self.assertEqual(app.get_preferences(session_id), DEFAULT_PREFERENCES)
+
+    def test_follow_up_wording_is_not_rejected_as_unsupported(self):
+        for text in ("I prefer Dell", "Only options rated at least 4.5", "under 50000",
+                     "Show me cheaper ones", "What about Samsung?", "Start over"):
+            with self.subTest(text=text):
+                app.parse_request(text)
+
+    def test_rupee_symbol_and_rs_budgets_are_parsed(self):
+        for text in ("Find a laptop under \u20b960,000", "Find a laptop under Rs 60000",
+                     "Find a laptop below INR 60,000"):
+            with self.subTest(text=text):
+                preferences, matches = app.filter_catalogue(text, unique_session("rupee"))
+                self.assertEqual(preferences["max_price"], 60000)
+                self.assertTrue(matches)
+                self.assertTrue(all(product["price"] <= 60000 for product in matches))
+
+    def test_rating_above_does_not_create_minimum_price(self):
+        preferences, matches = app.filter_catalogue("Find laptops with rating above 4.5", unique_session("rating-above"))
+        self.assertEqual(preferences["category"], "laptop")
+        self.assertEqual(preferences["min_rating"], 4.5)
+        self.assertIsNone(preferences["min_price"])
+        self.assertTrue(matches)
+        self.assertTrue(all(product["rating"] >= 4.5 for product in matches))
+
+    def test_top_rated_with_budget_is_not_read_as_a_rating(self):
+        self.assertEqual(app.parse_request("Show top rated laptops under 60000"),
+                         {"category": "laptop", "max_price": 60000.0})
+
+    def test_ram_request_warns_it_cannot_be_filtered(self):
+        response = app.respond("unit-ram-warning", "Find a laptop with 16 GB RAM under 60000")
+        self.assertIn("RAM cannot be filtered", response)
+        self.assertIn("category laptop", response)
+        self.assertIsNone(app.unsupported_note("Find a laptop under 60000"))
+
     def test_negative_budget_is_rejected(self):
         response = app.respond("unit-negative-budget", "Find headphones under -500")
         self.assertIn("budget cannot be negative", response)
@@ -205,6 +277,69 @@ class ShoppingAdvisorTests(unittest.TestCase):
         self.assertIn("laptop", rows[3]["actual"])
         self.assertIn("sony WH-CH520", rows[4]["actual"])
         self.assertIn("No catalogue items", rows[5]["actual"])
+
+
+@unittest.skipIf(AppTest is None, "streamlit is not installed")
+class StreamlitRejectedInputTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.original_db_path = app.DB_PATH
+        cls.temp_db_directory = tempfile.TemporaryDirectory()
+        app.DB_PATH = Path(cls.temp_db_directory.name) / "ui.db"
+        app.init_database()
+        # AppTest replays the clicked button on every rerun, so st.rerun() is a no-op here.
+        cls.rerun_patch = mock.patch("streamlit.rerun")
+        cls.rerun_patch.start()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.rerun_patch.stop()
+        app.DB_PATH = cls.original_db_path
+        cls.temp_db_directory.cleanup()
+
+    def open_app(self):
+        at = AppTest.from_file(str(SRC_DIR / "streamlit_app.py"), default_timeout=30)
+        at.run()
+        return at
+
+    def search(self, at, text):
+        at.text_input[0].set_value(text)
+        at.button[[button.label for button in at.button].index("Search")].click()
+        at.run()
+        self.assertFalse(at.exception, [error.value for error in at.exception])
+
+    def check_rejected(self, valid_search, rejected_search, expected_text):
+        at = self.open_app()
+        self.search(at, rejected_search)
+        state = at.session_state
+        self.assertIn(expected_text, state["messages"][-1]["content"])
+        self.assertNotIn("No catalogue items", state["messages"][-1]["content"])
+        self.assertEqual(state["matches"], [])
+        self.assertIsNone(state["active_preferences"])
+        self.assertEqual(app.get_preferences(state["session_id"]), DEFAULT_PREFERENCES)
+
+        at = self.open_app()
+        self.search(at, valid_search)
+        state = at.session_state
+        cards = list(state["matches"])
+        shown_preferences = dict(state["active_preferences"])
+        saved_preferences = app.get_preferences(state["session_id"])
+        self.assertTrue(cards)
+        self.search(at, rejected_search)
+        self.assertIn(expected_text, state["messages"][-1]["content"])
+        self.assertNotIn("No catalogue items", state["messages"][-1]["content"])
+        self.assertEqual(state["matches"], cards)
+        self.assertEqual(state["active_preferences"], shown_preferences)
+        self.assertEqual(app.get_preferences(state["session_id"]), saved_preferences)
+
+    def test_negative_budget_message_is_shown(self):
+        self.check_rejected("Find a laptop under 60000", "Find headphones under -500", "budget cannot be negative")
+
+    def test_invalid_rating_message_is_shown(self):
+        self.check_rejected("Find a laptop under 60000", "Find laptops with rating at least 50", "rating must be between 1 and 5")
+
+    def test_unsupported_category_message_is_shown(self):
+        self.check_rejected("Find Apple earbuds under 30000", "find water bottle under 60000", "can't search for \"water bottle\"")
 
 
 if __name__ == "__main__":
