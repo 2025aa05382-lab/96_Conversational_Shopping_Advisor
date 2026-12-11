@@ -2,17 +2,17 @@
 
 ## Execution
 
-The submission-local test suite was run from `submission/streamlit-app` against its `app.py` implementation on 2026-12-10.
+The submission-local test suite was run from `submission/streamlit-app` against its `app.py` implementation.
 
 ```powershell
-py -m unittest -v test_app
+python -m unittest -v test_app
 ```
 
-**Result:** 25 tests passed, 0 failures, 0 errors (`Ran 25 tests in 3.433s; OK`). Each test below was reported as `ok` by the verbose test run.
+**Result:** 36 tests passed, 0 failures, 0 errors (`Ran 36 tests in 2.965s; OK`). Each test below was reported as `ok` by the verbose test run.
 
 ## Test Cases
 
-Cases are grouped by the primary application function or behavior they verify. `parse_request` is exercised indirectly through `filter_catalogue` and `respond`; it is not called directly by these tests.
+Cases are grouped by the primary application function or behavior they verify. `parse_request` is mostly exercised through `filter_catalogue` and `respond`, and called directly by two cases.
 
 ### `parse_request` (through `filter_catalogue`)
 
@@ -26,12 +26,34 @@ Cases are grouped by the primary application function or behavior they verify. `
 | `test_plural_category_filter` | Recognizes the plural category “headphones.” | Passed |
 | `test_rating_at_least_does_not_create_minimum_price` | Parses a rating threshold without setting a minimum price. | Passed |
 | `test_rating_filter` | Parses a minimum rating of 4.5 and filters returned products accordingly. | Passed |
+| `test_rating_above_does_not_create_minimum_price` | “Find laptops with rating above 4.5” sets a 4.5 minimum rating and no minimum price. | Passed |
+| `test_rupee_symbol_and_rs_budgets_are_parsed` | Budgets written as “₹60,000”, “Rs 60000” and “INR 60,000” cap results at INR 60,000. | Passed |
+| `test_top_rated_with_budget_is_not_read_as_a_rating` | “Show top rated laptops under 60000” is read as a budget, not as a rating of 60000. | Passed |
+| `test_follow_up_wording_is_not_rejected_as_unsupported` | Follow-ups such as “I prefer Dell”, “under 50000” and “Start over” are not mistaken for unsupported products. | Passed |
+
+### Unsupported products (`parse_request` / `respond`)
+
+| Test case | Verification | Result |
+|---|---|---|
+| `test_unsupported_category_keeps_saved_preferences` | After Apple earbuds under 30000, “find water bottle under 60000” is rejected and the saved category, brand and budget are unchanged. | Passed |
+| `test_unsupported_category_fresh_session` | In a fresh session the same request is rejected and nothing is saved. | Passed |
+
+### Streamlit interface (`streamlit_app.py`)
+
+These cases run the real `streamlit_app.py` with Streamlit's test harness, once in a fresh session and once after a valid search.
+
+| Test case | Verification | Result |
+|---|---|---|
+| `test_negative_budget_message_is_shown` | The negative-budget message is shown; result cards and saved preferences are unchanged. | Passed |
+| `test_invalid_rating_message_is_shown` | The invalid-rating message is shown; result cards and saved preferences are unchanged. | Passed |
+| `test_unsupported_category_message_is_shown` | The unsupported-product clarification is shown; result cards and saved preferences are unchanged. | Passed |
 
 ### `filter_catalogue`
 
 | Test case | Verification | Result |
 |---|---|---|
 | `test_category_change` | Applies the headphones category and returns only headphone products. | Passed |
+| `test_same_category_followup_preserves_constraints` | After laptops under 60000 and Dell, repeating laptops with rating 4.5 keeps Dell and the INR 60,000 budget and applies the rating. | Passed |
 | `test_category_change_clears_old_constraints` | Clears old brand and rating constraints on category change while applying the new budget. | Passed |
 | `test_cheapest_ranking_survives_lenovo_followup` | Retains cheapest-first ranking after a Lenovo follow-up and puts the INR 34,965 match first. | Passed |
 | `test_cheapest_request_sorts_by_price` | Orders laptop matches from lowest to highest price for a cheapest request. | Passed |
@@ -56,6 +78,7 @@ Cases are grouped by the primary application function or behavior they verify. `
 | `test_explicit_brand_survives_category_switch` | The response honors Sony when switching from Dell laptops to Sony headphones. | Passed |
 | `test_invalid_rating_is_rejected` | Returns the supported-range validation message for a rating threshold of 50. | Passed |
 | `test_negative_budget_is_rejected` | Returns the validation message for a negative budget. | Passed |
+| `test_ram_request_warns_it_cannot_be_filtered` | A request that mentions RAM still returns laptop results and adds a note that RAM cannot be filtered; requests without RAM get no note. | Passed |
 
 ### `load_catalogue`
 
@@ -71,4 +94,4 @@ Cases are grouped by the primary application function or behavior they verify. `
 
 ## Functions Without Dedicated Tests
 
-`run_cli` has no dedicated unit test. `init_database` runs during test setup, and `record_turn` is exercised indirectly through `respond`, but neither has a dedicated assertion for its full behavior. The Streamlit UI is not tested by this unit-test suite.
+`run_cli` has no dedicated unit test. `init_database` runs during test setup, and `record_turn` is exercised indirectly through `respond`, but neither has a dedicated assertion for its full behavior. The Streamlit page's styling and layout are not covered by this suite.
