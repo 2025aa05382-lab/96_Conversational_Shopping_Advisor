@@ -9,7 +9,7 @@ A multi-turn shopping assistant. The shopper states category, brand, price and r
 
 ## Architecture
 
-Streamlit UI (`src/streamlit_app.py`) -> `parse_request()` (validation) -> `filter_catalogue()` (decisions, memory read/write, L4 filter and ranking) -> `format_response()` -> reply. Preferences live in SQLite (`preferences` table, one row per session); chat messages live in Streamlit session state. Diagrams: `docs/architecture-v2.png` and `docs/component-flow-v2.png`. Full description: `report/`.
+Streamlit UI (`streamlit_app.py`) -> `parse_request()` (validation) -> `filter_catalogue()` (decisions, memory read/write, L4 filter and ranking) -> `format_response()` -> reply. Preferences live in SQLite (`preferences` table, one row per session); chat messages live in Streamlit session state. Diagrams: `docs/architecture-v2.png` and `docs/component-flow-v2.png`. Full description: `report/`.
 
 ## Prerequisites
 
@@ -23,11 +23,11 @@ Run all commands from this folder (the one containing `requirements.txt`). Use `
 
 ```powershell
 python -m pip install -r requirements.txt
-python -m streamlit run src/streamlit_app.py     # web app, usually http://localhost:8501
-python src/app.py                                # CLI conversation (type exit to quit)
+python -m streamlit run streamlit_app.py     # web app, usually http://localhost:8501
+python app.py                                # CLI conversation (type exit to quit)
 ```
 
-On Windows, `src/run_streamlit.bat` also starts the web app.
+On Windows, `run_streamlit.bat` also starts the web app.
 
 ## Expected input and output
 
@@ -48,11 +48,11 @@ Preferences: category laptop, brand dell, budget <= INR 60,000.
 
 ```powershell
 python -m unittest discover -s tests -v          # expected: Ran 36 tests ... OK (3 tests need Streamlit)
-python src/app.py --test                         # 8 smoke scenarios; output matches evidence/transcripts.txt
+python app.py --test                         # 8 smoke scenarios; output matches evidence/transcripts.txt
 python tests/extra_tests.py > evidence/transcripts_extra.txt   # R1-R3, E4-E5, F1-F5, memory rows, latency
 ```
 
-`extra_tests.py` uses a temporary database. Delete `src/shopping.db` to clear local state; it is recreated automatically.
+`extra_tests.py` uses a temporary database.
 
 ## Known limitations
 
@@ -76,7 +76,7 @@ Commit IDs, video timestamps and challenge statements: `CONTRIBUTIONS.md`.
 
 ```text
 report/           technical report (DOCX; export the final PDF as Group_96_A1_PhaseI_Report.pdf)
-src/              app.py, streamlit_app.py, catalogue.json, run_streamlit.bat
+main/              app.py, streamlit_app.py, catalogue.json, run_streamlit.bat
 tests/            test_app.py (36 tests), extra_tests.py
 evidence/         transcripts.txt, transcripts_extra.txt, unit_test_report.md, screenshots/
 docs/             architecture and component-flow diagrams
