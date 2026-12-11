@@ -1,69 +1,84 @@
-# P11 - Conversational Shopping Advisor
+# P11 - Conversational Shopping Advisor (Group 96)
 
-## Team
+Course: Conversational AI (S1-26_AIMLCZG521), Assignment 1, Phase I.
+GitHub: https://github.com/2025aa05382-lab/96_Conversational_Shopping_Advisor
 
-| Name | BITS ID | Coordinator | Technical responsibility (confirm with member) |
-|---|---|---|---|
-| Ganesan V | 2025aa05382 | Yes | Core dialogue and preference parsing |
-| Suresha K | 2025aa05409 | No | SQLite memory and conversation logging |
-| Paul J Palathingal | 2025aa05360 | No | Catalogue filtering and ranking |
-| Lokesh N Rao | 2025aa05309 | No | Tests, evidence, report and reproduction |
+## Purpose
 
-Confirm individual responsibilities and challenge statements with all four members before submission.
+A multi-turn shopping assistant. The shopper states category, brand, price and rating constraints over several turns; the advisor keeps them in SQLite session memory (L5), filters and ranks a synthetic 1,012-product catalogue (L4), and replies only with products that meet every active constraint. Parsing is rule-based (regular expressions); no LLM or external API is used.
 
-## Requirements
+## Architecture
+
+Streamlit UI (`src/streamlit_app.py`) -> `parse_request()` (validation) -> `filter_catalogue()` (decisions, memory read/write, L4 filter and ranking) -> `format_response()` -> reply. Preferences live in SQLite (`preferences` table, one row per session); chat messages live in Streamlit session state. Diagrams: `docs/architecture-v2.png` and `docs/component-flow-v2.png`. Full description: `report/`.
+
+## Prerequisites
 
 - Python 3.9 or later
-- Streamlit for the web interface (`requirements.txt`)
-- Standard-library CLI dependencies require no third-party package
+- Streamlit 1.32.0 (`requirements.txt`) for the web UI; the CLI needs only the standard library
+- No API keys or secrets (`.env.example` is a placeholder); data is synthetic
 
-## Run
+## Setup and run
 
-CLI:
-
-```powershell
-cd "C:\Ganesan\Tasks\Misc\Education\3_Sem\CNV\Assignments\A1"
-& "C:\Python\Miniforge3\python.exe" app.py
-```
-
-Streamlit web app:
+Run all commands from this folder (the one containing `requirements.txt`). Use `py` (Windows) or `python3` if `python` is not available.
 
 ```powershell
-cd "C:\Ganesan\Tasks\Misc\Education\3_Sem\CNV\Assignments\A1"
-& "C:\Python\Miniforge3\python.exe" -m pip install -r requirements.txt
-& "C:\Python\Miniforge3\python.exe" -m streamlit run streamlit_app.py
+python -m pip install -r requirements.txt
+python -m streamlit run src/streamlit_app.py     # web app, usually http://localhost:8501
+python src/app.py                                # CLI conversation (type exit to quit)
 ```
 
-Example conversation:
+On Windows, `src/run_streamlit.bat` also starts the web app.
+
+## Expected input and output
 
 ```text
 You: Find a laptop under 60000
+Preferences: category laptop, budget <= INR 60,000.
+Top matches:
+1. dell Dell Laptop X09 Max - INR 49,250; rating 4.8; RAM options, SSD storage
+2. dell Inspiron 14 - INR 55,990; rating 4.6; 14-inch, 16 GB RAM, 512 GB SSD
+3. hp Pavilion 15 - INR 57,990; rating 4.5; 15-inch, 16 GB RAM, 512 GB SSD
+4. lenovo IdeaPad Slim - INR 49,500; rating 4.4; 14-inch, 8 GB RAM, 512 GB SSD
+5. dell Dell Laptop B15 One - INR 54,607; rating 4.4; RAM options, SSD storage
 You: I prefer Dell
-You: Only options with rating at least 4.5
-You: exit
+Preferences: category laptop, brand dell, budget <= INR 60,000.
 ```
 
-## Deterministic smoke test
+## Tests
 
 ```powershell
-& "C:\Python\Miniforge3\python.exe" app.py --test
-& "C:\Python\Miniforge3\python.exe" test_app.py
+python -m unittest discover -s tests -v          # expected: Ran 36 tests ... OK (3 tests need Streamlit)
+python src/app.py --test                         # 8 smoke scenarios; output matches evidence/transcripts.txt
+python tests/extra_tests.py > evidence/transcripts_extra.txt   # R1-R3, E4-E5, F1-F5, memory rows, latency
 ```
 
-Each CLI launch and smoke run uses a new session ID, so saved preferences from a previous process cannot affect a fresh run. During one CLI session, preferences persist between turns in SQLite.
+`extra_tests.py` uses a temporary database. Delete `src/shopping.db` to clear local state; it is recreated automatically.
 
-## Repository structure
+## Known limitations
 
-- `app.py` - dialogue logic, parsing, memory, catalogue filtering and CLI
-- `catalogue.json` - authorized synthetic catalogue containing 1,012 products across 19 categories
-- `test_app.py` - 26 focused unit and negative tests
-- `transcripts.txt` - five executable conversation records
-- `contribution_matrix.md` - member evidence matrix
-- `report.md` - technical report source
-- `architecture.png` and `dialogue-flow.png` - annotated diagrams embedded in the report
-- `architecture.svg` and `dialogue-flow.svg` - editable diagram sources
-- `render_diagrams.py` - optional PNG renderer (requires Pillow; not needed to run the app)
+- Only known categories and brands and simple phrasing are understood; there is no paraphrase handling or spelling correction.
+- Observed failures (see `evidence/transcripts_extra.txt`): `50k` is read as INR 50 (F1); `between X and Y` is ignored (F2); `Not Dell` selects Dell (F3); `cheap` does not rank by price (F4); a missing `catalogue.json` raises an unhandled `FileNotFoundError` (F5).
+- Catalogue details are free text, so RAM, storage and screen size cannot be filtered.
+- Single-user local SQLite file; Streamlit chat messages are not persisted.
 
-## Reset state
+## Team ownership
 
-Delete `shopping.db` to clear stored local session history. It is recreated automatically; fresh CLI and smoke-test sessions are isolated even when the file remains.
+| Name | BITS ID | Coordinator | Technical responsibility |
+|---|---|---|---|
+| Ganesan V | 2025aa05382 | Yes | Core dialogue, preference parsing, Streamlit app |
+| Suresha K | 2025aa05409 | No | SQLite memory and conversation logging |
+| Paul J Palathingal | 2025aa05360 | No | Catalogue and catalogue filtering and ranking |
+| Lokesh N Rao | 2025aa05309 | No | Tests, evidence, report and reproduction |
+
+Commit IDs, video timestamps and challenge statements: `CONTRIBUTIONS.md`.
+
+## Package layout
+
+```text
+report/           technical report (DOCX; export the final PDF as Group_96_A1_PhaseI_Report.pdf)
+src/              app.py, streamlit_app.py, catalogue.json, run_streamlit.bat
+tests/            test_app.py (36 tests), extra_tests.py
+evidence/         transcripts.txt, transcripts_extra.txt, unit_test_report.md, screenshots/
+docs/             architecture and component-flow diagrams
+README.md  requirements.txt  .env.example  CONTRIBUTIONS.md  STREAM_LINK.txt
+```
