@@ -76,9 +76,8 @@ Commit IDs, video timestamps and challenge statements: `CONTRIBUTIONS.md`.
 
 ```text
 report/           technical report (DOCX; export the final PDF as Group_96_A1_PhaseI_Report.pdf)
-main/              app.py, streamlit_app.py, catalogue.json, run_streamlit.bat
 tests/            test_app.py (36 tests), extra_tests.py
-evidence/         transcripts.txt, transcripts_extra.txt, unit_test_report.md, screenshots/
+evidence/         transcripts.txt, transcripts_extra.txt, unit_test_report.md, screenshots/, prayogshala/
 docs/             architecture and component-flow diagrams
-README.md  requirements.txt  .env.example  CONTRIBUTIONS.md  STREAM_LINK.txt
+app.py, streamlit_app.py, catalogue.json, run_streamlit.bat README.md  requirements.txt  .env.example  CONTRIBUTIONS.md  STREAM_LINK.txt
 ```
