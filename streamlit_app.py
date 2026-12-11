@@ -4,7 +4,6 @@ Preferences are stored through app.py in SQLite; visible chat messages and
 current matches live in Streamlit session state for the browser session.
 """
 
-import re
 import uuid
 
 import streamlit as st
@@ -146,16 +145,9 @@ with main_col:
             # Rejected requests keep the saved preferences, ranking and current cards.
             response = app.error_response(error)
         else:
-            # Remember the requested display order for later follow-up turns.
-            if re.search(r"\b(cheapest|lowest[- ]priced|least expensive)\b", query.lower()):
-                st.session_state.sort_mode = "cheapest"
-            elif re.search(r"\b(best|top[- ]rated|highest[- ]rated|rating|rated)\b", query.lower()):
-                st.session_state.sort_mode = "rating"
+            # filter_catalogue already ranked the matches by the saved ranking mode.
+            st.session_state.sort_mode = preferences["ranking_mode"]
             st.session_state.active_preferences = preferences
-            if st.session_state.sort_mode == "cheapest":
-                matches.sort(key=lambda product: (product["price"], -product["rating"]))
-            else:
-                matches.sort(key=lambda product: (product["rating"], -product["price"]), reverse=True)
             st.session_state.matches = matches
             # Format the same match list that the product panel will display.
             response = app.format_response(preferences, matches)
