@@ -19,7 +19,7 @@ Streamlit UI (`streamlit_app.py`) -> `parse_request()` (validation) -> `filter_c
 ## Prerequisites
 
 - Python 3.9 or later
-- Streamlit 1.32.0 (`requirements.txt`) for the web UI; the CLI needs only the standard library
+- Streamlit 1.62.0 (`requirements.txt`) for the web UI; the CLI needs only the standard library
 - No API keys or secrets (`.env.example` is a placeholder); data is synthetic
 
 ## Setup and run
