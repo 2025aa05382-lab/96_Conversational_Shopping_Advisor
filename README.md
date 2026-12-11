@@ -1,8 +1,10 @@
 # P11 - Conversational Shopping Advisor (Group 96)
 
-Course: Conversational AI (S1-26_AIMLCZG521), Assignment 1, Phase I.
-GitHub: https://github.com/2025aa05382-lab/96_Conversational_Shopping_Advisor
-Streamlit: https://96conversationalshoppingadvisor-apve3vlgpjtk2hfaj5xuos.streamlit.app/
+- Course: Conversational AI (S1-26_AIMLCZG521), Assignment 1, Phase I.
+
+- GitHub: https://github.com/2025aa05382-lab/96_Conversational_Shopping_Advisor
+
+- Streamlit: https://96conversationalshoppingadvisor-apve3vlgpjtk2hfaj5xuos.streamlit.app/
 
 ## Purpose
 
